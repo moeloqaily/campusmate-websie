@@ -838,7 +838,16 @@ button {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 28px;
-  padding: 56px 28px;
+  padding: 52px 28px;
+}
+
+.cta-app-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  margin: 0 auto 20px;
+  display: block;
+  box-shadow: 0 16px 34px -8px rgba(111, 79, 214, 0.42);
 }
 
 .cta-band h2 {
