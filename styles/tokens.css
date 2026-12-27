@@ -35,6 +35,8 @@
   --primary-hover: #4E35A3;
   --primary-soft: #EFEAFD;
   --accent-lavender: #AE87F2;
+  --selection-bg: #DDD3FA;
+  --selection-text: #271760;
   --mint-soft: #E6F4EE;
   --mint-text: #1E7A5A;
 
@@ -65,6 +67,8 @@
   --primary-hover: #BBA9F7;
   --primary-soft: rgba(168, 148, 242, 0.14);
   --primary-solid: #6D52CC;
+  --selection-bg: #A894F2;
+  --selection-text: #120F1D;
   --mint-soft: rgba(76, 195, 154, 0.12);
   --mint-text: #4CC39A;
 
