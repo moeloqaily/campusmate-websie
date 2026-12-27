@@ -28,6 +28,7 @@
 }
 
 :root {
+  color-scheme: light;
   --bg: #FAFAFC;
   --surface: #FFFFFF;
   --surface-subtle: #F3F2F8;
@@ -60,6 +61,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0E0E12;
   --surface: #16161D;
   --surface-subtle: #1E1E28;

@@ -1,16 +1,17 @@
+"use strict";
+
 (function () {
   const STORAGE_LANG = "campusmate_lang";
   const STORAGE_THEME = "campusmate_theme";
 
-  let currentLang = localStorage.getItem(STORAGE_LANG) || "ar";
+  let currentLang = safeGetStorage(STORAGE_LANG) || "ar";
   let currentTheme =
-    localStorage.getItem(STORAGE_THEME) ||
+    safeGetStorage(STORAGE_THEME) ||
     (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   let activeDemo = "exam";
   let activePhoneScreen = "home";
   let activeNudgePreset = "wake_up";
 
-  // Interactive League Preview State
   const INITIAL_PLAYERS = [
     { id: "p1", nameKey: "lgMockP1", initialAr: "أ", initialEn: "A", color: "#5F45B8", xp: 420, streak: 8, power: true, isMe: false, nudgeEmoji: "💪" },
     { id: "p2", nameKey: "lgMockP2", initialAr: "س", initialEn: "S", color: "#1E7A5A", xp: 390, streak: 5, power: false, isMe: false, nudgeEmoji: "🔥" },
@@ -22,16 +23,46 @@
   let simPowerActive = false;
   let simNudged = new Set();
 
+  function safeGetStorage(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function safeSetStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage restrictions in private browsing modes.
+    }
+  }
+
+  function createEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (typeof text === "string") el.textContent = text;
+    return el;
+  }
+
   function getDict() {
-    return window.CAMPUSMATE_I18N[currentLang] || window.CAMPUSMATE_I18N.ar;
+    const i18n = window.CAMPUSMATE_I18N || {};
+    return i18n[currentLang] || i18n.ar || {};
   }
 
   function applyTheme(theme) {
-    currentTheme = theme;
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem(STORAGE_THEME, theme);
+    currentTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    safeSetStorage(STORAGE_THEME, currentTheme);
+
     const btn = document.getElementById("themeToggle");
-    if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
+    if (btn) btn.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", currentTheme === "dark" ? "#0E0E12" : "#5F45B8");
+    }
   }
 
   function renderDemo() {
@@ -46,11 +77,13 @@
       photo: [dict.demoPhotoUser, dict.demoPhotoBot],
     };
     const [u, b] = map[activeDemo] || map.exam;
-    userEl.textContent = u;
-    botEl.textContent = b;
+    userEl.textContent = u || "";
+    botEl.textContent = b || "";
 
     document.querySelectorAll("[data-demo]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-demo") === activeDemo);
+      const isMatch = btn.getAttribute("data-demo") === activeDemo;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
     });
   }
 
@@ -65,18 +98,36 @@
       study_together: dict.lgNudgeMsgTogether,
       cheer: dict.lgNudgeMsgCheer,
     };
-    msgEl.textContent = map[activeNudgePreset] || dict.lgNudgeMsgWake;
+    msgEl.textContent = map[activeNudgePreset] || dict.lgNudgeMsgWake || "";
 
     document.querySelectorAll("[data-nudge-preset]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-nudge-preset") === activeNudgePreset);
+      const isMatch = btn.getAttribute("data-nudge-preset") === activeNudgePreset;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
     });
   }
 
   function setLeagueFeed(message, highlight) {
     const toast = document.getElementById("mockNudgeToast");
     if (!toast) return;
-    toast.textContent = message;
+    toast.textContent = message || "";
     toast.classList.toggle("highlight", Boolean(highlight));
+  }
+
+  function renderPlanList(listId, items) {
+    const listEl = document.getElementById(listId);
+    if (!listEl || !Array.isArray(items)) return;
+
+    const frag = document.createDocumentFragment();
+    items.forEach((item) => {
+      const li = createEl("li");
+      const check = createEl("span", "plan-check", "✓");
+      check.setAttribute("aria-hidden", "true");
+      const label = createEl("span", "", String(item));
+      li.append(check, label);
+      frag.appendChild(li);
+    });
+    listEl.replaceChildren(frag);
   }
 
   function renderLeagueBoard() {
@@ -95,104 +146,111 @@
       { player: sorted[2], rank: 3, medal: "🥉" },
     ];
 
-    podiumEl.innerHTML = podiumOrder
-      .map(({ player, rank, medal }) => {
-        const name = dict[player.nameKey] || "";
-        const avatarChar = currentLang === "ar" ? player.initialAr : player.initialEn;
-        return `
-          <div class="podium-slot rank-${rank}">
-            <span class="podium-crown">${medal}</span>
-            <span class="podium-avatar" style="background:${player.color};">${avatarChar}</span>
-            <div class="podium-name">${name}</div>
-            <div class="podium-xp">${player.xp} XP</div>
-          </div>
-        `;
-      })
-      .join("");
+    const podiumFrag = document.createDocumentFragment();
+    podiumOrder.forEach(({ player, rank, medal }) => {
+      if (!player) return;
+      const slot = createEl("div", `podium-slot rank-${rank}`);
+      const crown = createEl("span", "podium-crown", medal);
+      crown.setAttribute("aria-hidden", "true");
 
-    // Ranked Rows
-    rowsEl.innerHTML = sorted
-      .map((player, idx) => {
-        const rank = idx + 1;
-        const isLast = idx === sorted.length - 1;
-        const isTop = rank === 1;
-        const pct = Math.max(12, Math.round((player.xp / maxXp) * 100));
-        const name = dict[player.nameKey] || "";
-        const avatarChar = currentLang === "ar" ? player.initialAr : player.initialEn;
-        const isPowerOn = player.isMe ? simPowerActive : player.power;
-        const alreadyNudged = simNudged.has(player.id);
+      const avatarChar = currentLang === "ar" ? player.initialAr : player.initialEn;
+      const avatar = createEl("span", "podium-avatar", avatarChar);
+      avatar.style.background = player.color;
+      avatar.setAttribute("aria-hidden", "true");
 
-        const rowClasses = [
-          "lg-row",
-          isTop ? "is-top" : "",
-          player.isMe ? "is-me" : "",
-          isLast ? "is-danger" : "",
-        ]
-          .filter(Boolean)
-          .join(" ");
+      const name = createEl("div", "podium-name", dict[player.nameKey] || "");
+      const xp = createEl("div", "podium-xp", `${player.xp} XP`);
 
-        const chips = [];
-        if (player.isMe) chips.push(`<span class="lg-chip primary">${dict.lgYouChip}</span>`);
-        if (isPowerOn) chips.push(`<span class="lg-chip gold">⚡ 2x</span>`);
-        if (isLast) chips.push(`<span class="lg-chip danger">${dict.lgDangerTag}</span>`);
-
-        const metaText =
-          player.streak > 0
-            ? `${player.streak} ${dict.lgStreakSuffix}`
-            : dict.lgNoActivity;
-
-        const nudgeBtnHtml = player.isMe
-          ? ""
-          : `<button type="button" class="lg-nudge-btn ${alreadyNudged ? "sent" : ""}" data-sim-nudge="${player.id}">
-               <span>${alreadyNudged ? "✓" : player.nudgeEmoji}</span>
-               <span class="nudge-label">${alreadyNudged ? dict.lgNudgeSent : dict.lgNudgeBtn}</span>
-             </button>`;
-
-        return `
-          <div class="${rowClasses}">
-            <div class="lg-rank-num">#${rank}</div>
-            <div class="lg-row-avatar" style="background:${player.color};">${avatarChar}</div>
-            <div class="lg-row-main">
-              <div class="lg-row-top">
-                <span class="lg-row-name">${name}</span>
-                ${chips.join("")}
-              </div>
-              <div class="lg-bar-track">
-                <div class="lg-bar-fill" style="width:${pct}%;"></div>
-              </div>
-              <div class="lg-row-meta">${metaText}</div>
-            </div>
-            <div class="lg-row-right">
-              <span class="lg-row-xp">${player.xp} XP</span>
-              ${nudgeBtnHtml}
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-
-    // Bind Nudge buttons inside freshly rendered rows
-    rowsEl.querySelectorAll("[data-sim-nudge]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const pid = btn.getAttribute("data-sim-nudge");
-        if (!pid) return;
-        simNudged.add(pid);
-        const msgMap = {
-          p1: dict.lgMockNudgeP1,
-          p2: dict.lgMockNudgeP2,
-          p4: dict.lgMockNudgeP4,
-        };
-        if (msgMap[pid]) setLeagueFeed(msgMap[pid], true);
-        renderLeagueBoard();
-      });
+      slot.append(crown, avatar, name, xp);
+      podiumFrag.appendChild(slot);
     });
+    podiumEl.replaceChildren(podiumFrag);
 
-    // Update simulator buttons
+    // Ranked Standings Rows
+    const rowsFrag = document.createDocumentFragment();
+    sorted.forEach((player, idx) => {
+      const rank = idx + 1;
+      const isLast = idx === sorted.length - 1;
+      const isTop = rank === 1;
+      const pct = Math.max(12, Math.round((player.xp / maxXp) * 100));
+      const avatarChar = currentLang === "ar" ? player.initialAr : player.initialEn;
+      const isPowerOn = player.isMe ? simPowerActive : player.power;
+      const alreadyNudged = simNudged.has(player.id);
+
+      const rowClasses = [
+        "lg-row",
+        isTop ? "is-top" : "",
+        player.isMe ? "is-me" : "",
+        isLast ? "is-danger" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      const row = createEl("div", rowClasses);
+      const rankNum = createEl("div", "lg-rank-num", `#${rank}`);
+
+      const avatar = createEl("div", "lg-row-avatar", avatarChar);
+      avatar.style.background = player.color;
+      avatar.setAttribute("aria-hidden", "true");
+
+      const main = createEl("div", "lg-row-main");
+      const top = createEl("div", "lg-row-top");
+      top.appendChild(createEl("span", "lg-row-name", dict[player.nameKey] || ""));
+
+      if (player.isMe) top.appendChild(createEl("span", "lg-chip primary", dict.lgYouChip || ""));
+      if (isPowerOn) top.appendChild(createEl("span", "lg-chip gold", "⚡ 2x"));
+      if (isLast) top.appendChild(createEl("span", "lg-chip danger", dict.lgDangerTag || ""));
+
+      const barTrack = createEl("div", "lg-bar-track");
+      const barFill = createEl("div", "lg-bar-fill");
+      barFill.style.width = `${pct}%`;
+      barTrack.appendChild(barFill);
+
+      const metaText =
+        player.streak > 0
+          ? `${player.streak} ${dict.lgStreakSuffix || ""}`
+          : dict.lgNoActivity || "";
+      const meta = createEl("div", "lg-row-meta", metaText);
+
+      main.append(top, barTrack, meta);
+
+      const right = createEl("div", "lg-row-right");
+      right.appendChild(createEl("span", "lg-row-xp", `${player.xp} XP`));
+
+      if (!player.isMe) {
+        const nudgeBtn = createEl("button", `lg-nudge-btn${alreadyNudged ? " sent" : ""}`);
+        nudgeBtn.type = "button";
+        const iconSpan = createEl("span", "", alreadyNudged ? "✓" : player.nudgeEmoji);
+        iconSpan.setAttribute("aria-hidden", "true");
+        const labelSpan = createEl("span", "nudge-label", alreadyNudged ? dict.lgNudgeSent : dict.lgNudgeBtn);
+        nudgeBtn.append(iconSpan, labelSpan);
+        nudgeBtn.addEventListener("click", () => {
+          simNudged.add(player.id);
+          const msgMap = {
+            p1: dict.lgMockNudgeP1,
+            p2: dict.lgMockNudgeP2,
+            p4: dict.lgMockNudgeP4,
+          };
+          if (msgMap[player.id]) setLeagueFeed(msgMap[player.id], true);
+          renderLeagueBoard();
+        });
+        right.appendChild(nudgeBtn);
+      }
+
+      row.append(rankNum, avatar, main, right);
+      rowsFrag.appendChild(row);
+    });
+    rowsEl.replaceChildren(rowsFrag);
+
+    // Sync simulator button labels
     const powerBtn = document.getElementById("simPowerBtn");
     const powerState = document.getElementById("simPowerState");
     const focusXp = document.getElementById("simFocusXp");
     const quizXp = document.getElementById("simQuizXp");
-    if (powerBtn) powerBtn.classList.toggle("active", simPowerActive);
+    if (powerBtn) {
+      powerBtn.classList.toggle("active", simPowerActive);
+      powerBtn.setAttribute("aria-pressed", simPowerActive ? "true" : "false");
+    }
     if (powerState) powerState.textContent = simPowerActive ? "ON ⚡" : "OFF";
     if (focusXp) focusXp.textContent = simPowerActive ? "+50 XP" : "+25 XP";
     if (quizXp) quizXp.textContent = simPowerActive ? "+30 XP" : "+15 XP";
@@ -232,9 +290,9 @@
   function applyLang(lang) {
     currentLang = lang === "en" ? "en" : "ar";
     const dict = getDict();
-    document.documentElement.lang = dict.lang;
-    document.documentElement.dir = dict.dir;
-    localStorage.setItem(STORAGE_LANG, currentLang);
+    document.documentElement.lang = dict.lang || currentLang;
+    document.documentElement.dir = dict.dir || (currentLang === "en" ? "ltr" : "rtl");
+    safeSetStorage(STORAGE_LANG, currentLang);
 
     const page = document.body ? document.body.getAttribute("data-page") : "home";
     if (page === "leagues" && dict.lgPageTitle) {
@@ -250,19 +308,8 @@
       }
     });
 
-    const freeList = document.getElementById("freePlanList");
-    if (freeList && Array.isArray(dict.freeItems)) {
-      freeList.innerHTML = dict.freeItems
-        .map((item) => `<li><span class="plan-check">✓</span><span>${item}</span></li>`)
-        .join("");
-    }
-
-    const proList = document.getElementById("proPlanList");
-    if (proList && Array.isArray(dict.proItems)) {
-      proList.innerHTML = dict.proItems
-        .map((item) => `<li><span class="plan-check">✓</span><span>${item}</span></li>`)
-        .join("");
-    }
+    renderPlanList("freePlanList", dict.freeItems);
+    renderPlanList("proPlanList", dict.proItems);
 
     const langBtn = document.getElementById("langToggle");
     if (langBtn) langBtn.textContent = currentLang === "ar" ? "EN" : "عربي";
@@ -366,7 +413,6 @@
       });
     });
 
-    // Mobile Menu Drawer
     const menuBtn = document.getElementById("menuToggle");
     const mobileMenu = document.getElementById("mobileMenu");
     if (menuBtn && mobileMenu) {

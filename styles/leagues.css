@@ -470,6 +470,10 @@
   gap: 14px;
 }
 
+.lg-panel-feed {
+  flex: 1;
+}
+
 .lg-panel-head {
   display: flex;
   align-items: center;
@@ -812,6 +816,16 @@
   grid-template-columns: 1fr 1fr;
   gap: 32px;
   align-items: center;
+}
+
+.nudge-studio-title {
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.nudge-studio-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
 }
 
 .nudge-tabs {

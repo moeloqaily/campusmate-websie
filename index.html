@@ -13,6 +13,7 @@
   <meta property="og:title" content="CampusMate — حياتك الجامعية، منظمة بذكاء" />
   <meta property="og:description" content="تطبيق أندرويد مجاني بدون إعلانات لطلبة الجامعات: جدولك، غيابك، الـ GPA، تلخيص المحاضرات بالذكاء الاصطناعي، ورفيقك الذكي MoMate." />
   <meta property="og:image" content="assets/app-icon.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <script>
     (function(){try{var t=localStorage.getItem('campusmate_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('campusmate_lang')||'ar';document.documentElement.lang=l==='en'?'en':'ar';document.documentElement.dir=l==='en'?'ltr':'rtl';}catch(e){}})();
@@ -21,10 +22,11 @@
   <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body data-page="home">
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">تخطي إلى المحتوى الرئيسي</a>
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <img src="assets/app-icon.png" alt="CampusMate" />
+        <img src="assets/app-icon.png" alt="CampusMate" width="34" height="34" decoding="async" />
         <span>CampusMate</span>
       </a>
 
@@ -63,17 +65,17 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
           <div class="hero-app-lockup">
-            <img src="assets/app-icon.png" alt="CampusMate" class="hero-app-icon" />
+            <img src="assets/app-icon.png" alt="CampusMate" class="hero-app-icon" width="74" height="74" decoding="async" />
             <div class="hero-app-meta">
               <span class="hero-app-name">CampusMate</span>
               <div class="pill">
-                <span class="pill-dot"></span>
+                <span class="pill-dot" aria-hidden="true"></span>
                 <span data-i18n="heroBadge">الإصدار 1.0 · أندرويد مجاناً · أوفلاين أولاً</span>
               </div>
             </div>
@@ -85,16 +87,16 @@
           <div class="hero-cta">
             <a href="#download" data-apk-download class="btn btn-primary" data-i18n="heroDownload">تحميل التطبيق (APK)</a>
             <a href="leagues.html" class="btn btn-league">
-              <span>🏆</span>
+              <span aria-hidden="true">🏆</span>
               <span data-i18n="heroLeagues">دوري الشلة</span>
               <span class="btn-league-badge" data-i18n="soonChip">قريباً</span>
             </a>
             <a href="#features" class="btn btn-ghost" data-i18n="heroExplore">استكشف المميزات</a>
           </div>
           <div class="hero-meta">
-            <span>✓ <em style="font-style:normal" data-i18n="metaOffline">يعمل أوفلاين</em></span>
-            <span>✓ <em style="font-style:normal" data-i18n="metaAndroid">أندرويد 8.0+</em></span>
-            <span>✓ <em style="font-style:normal" data-i18n="metaFree">مجاني بدون إعلانات</em></span>
+            <span><span aria-hidden="true">✓</span> <span data-i18n="metaOffline">أوفلاين أولاً</span></span>
+            <span><span aria-hidden="true">✓</span> <span data-i18n="metaAndroid">أندرويد 8.0+</span></span>
+            <span><span aria-hidden="true">✓</span> <span data-i18n="metaFree">مجاني بدون إعلانات</span></span>
           </div>
         </div>
 
@@ -138,7 +140,7 @@
                 <div class="screen-body phone-screen-panel active" data-phone-screen="home">
                   <div class="phone-header">
                     <div class="phone-user">
-                      <img src="assets/app-icon.png" alt="" />
+                      <img src="assets/app-icon.png" alt="" width="26" height="26" decoding="async" />
                       <span>CampusMate</span>
                     </div>
                     <span class="phone-badge">Offline</span>
@@ -342,16 +344,16 @@
         <div class="momate-box">
           <div>
             <span class="section-eyebrow" data-i18n="momateEyebrow">تعرّف على MoMate</span>
-            <h2 style="font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.2; margin-bottom: 12px;" data-i18n="momateTitle">
+            <h2 class="momate-title" data-i18n="momateTitle">
               ذكاء اصطناعي بيتكلم بلغتك ويفهم زنقة الامتحانات.
             </h2>
-            <p style="color: var(--text-secondary);" data-i18n="momateSub">
+            <p class="momate-sub" data-i18n="momateSub">
               مش روبوت ممل — MoMate بيديك الخلاصة بسرعة، يهزّر معاك لما تتزنق، ويحللك المسائل خطوة بخطوة.
             </p>
             <div class="momate-tabs">
-              <button type="button" class="momate-tab active" data-demo="exam" data-i18n="tabExam">زنقة امتحان</button>
-              <button type="button" class="momate-tab" data-demo="concept" data-i18n="tabConcept">شرح مفهوم</button>
-              <button type="button" class="momate-tab" data-demo="photo" data-i18n="tabPhoto">صورة مسألة</button>
+              <button type="button" class="momate-tab active" data-demo="exam" aria-pressed="true" data-i18n="tabExam">زنقة امتحان</button>
+              <button type="button" class="momate-tab" data-demo="concept" aria-pressed="false" data-i18n="tabConcept">شرح مفهوم</button>
+              <button type="button" class="momate-tab" data-demo="photo" aria-pressed="false" data-i18n="tabPhoto">صورة مسألة</button>
             </div>
           </div>
 
@@ -359,7 +361,7 @@
             <div class="chat-bubble user" id="demoUserMsg"></div>
             <div class="chat-bubble bot">
               <span class="chat-bot-tag">MoMate</span>
-              <span id="demoBotMsg" style="white-space: pre-line;"></span>
+              <span id="demoBotMsg" class="demo-bot-msg" aria-live="polite"></span>
             </div>
           </div>
         </div>
@@ -386,7 +388,7 @@
 
           <div class="plan-card featured">
             <div class="plan-head-row">
-              <span class="plan-name" style="color: var(--primary);" data-i18n="proName">CampusMate Pro</span>
+              <span class="plan-name plan-name-featured" data-i18n="proName">CampusMate Pro</span>
               <span class="plan-badge" data-i18n="proBadge">لوقت الامتحانات</span>
             </div>
             <div class="plan-price" data-i18n="proPrice">49 ج / شهر</div>
@@ -447,7 +449,7 @@
           <p data-i18n="installSub">ملف APK مباشر وآمن للأندرويد بدون تعقيد.</p>
         </div>
 
-        <div class="steps-grid" style="margin-bottom: 48px;">
+        <div class="steps-grid">
           <div class="step-card">
             <span class="step-num">1</span>
             <h3 data-i18n="s1Title">حمّل ملف الـ APK</h3>
@@ -466,7 +468,7 @@
         </div>
 
         <div class="cta-band">
-          <img src="assets/app-icon.png" alt="CampusMate" class="cta-app-icon" />
+          <img src="assets/app-icon.png" alt="CampusMate" class="cta-app-icon" width="76" height="76" loading="lazy" decoding="async" />
           <h2 data-i18n="ctaTitle">جاهز تلم الترم ده صح؟</h2>
           <p data-i18n="ctaSub">نزّل CampusMate دلوقتي مجاناً على أندرويد وخلّي MoMate معاك في كل مادة.</p>
           <a href="#download" data-apk-download class="btn btn-primary" data-i18n="ctaBtn">تحميل CampusMate للأندرويد</a>
@@ -477,8 +479,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="brand" style="font-size: 1rem;">
-        <img src="assets/app-icon.png" alt="CampusMate" style="width: 26px; height: 26px; border-radius: 7px;" />
+      <div class="brand footer-brand">
+        <img src="assets/app-icon.png" alt="CampusMate" width="26" height="26" loading="lazy" decoding="async" />
         <span data-i18n="footerCopy">© 2026 CampusMate</span>
       </div>
       <div class="footer-links">
@@ -494,8 +496,8 @@
     </div>
   </footer>
 
-  <script src="scripts/config.js"></script>
-  <script src="scripts/i18n.js"></script>
-  <script src="scripts/app.js"></script>
+  <script src="scripts/config.js" defer></script>
+  <script src="scripts/i18n.js" defer></script>
+  <script src="scripts/app.js" defer></script>
 </body>
 </html>

@@ -52,6 +52,25 @@ section[id] {
   scroll-margin-top: 84px;
 }
 
+/* Skip to Main Content (WCAG 2.4.1) */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  inset-inline-start: 16px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-solid, var(--primary));
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
 .container {
   width: 100%;
   max-width: var(--max-w);
@@ -775,6 +794,20 @@ section[id] {
   padding: 40px;
 }
 
+.momate-title {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.momate-sub {
+  color: var(--text-secondary);
+}
+
+.demo-bot-msg {
+  white-space: pre-line;
+}
+
 .momate-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -865,6 +898,10 @@ section[id] {
   color: var(--text-secondary);
 }
 
+.plan-name-featured {
+  color: var(--primary);
+}
+
 .plan-price {
   font-size: 2.2rem;
   font-weight: 700;
@@ -904,6 +941,7 @@ section[id] {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
+  margin-bottom: 48px;
 }
 
 .step-card {
@@ -980,6 +1018,16 @@ section[id] {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.footer-brand {
+  font-size: 1rem;
+}
+
+.footer-brand img {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
 }
 
 .footer-credit strong {

@@ -13,6 +13,7 @@
   <meta property="og:title" content="دوري الشلة — CampusMate (تحت التنفيذ)" />
   <meta property="og:description" content="منافسة مذاكرة أسبوعية مع صحابك: نقاط XP حقيقية، ساعة مضاعفة 2x، رهان الأسبوع، ونظام النكش." />
   <meta property="og:image" content="assets/app-icon.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <script>
     (function(){try{var t=localStorage.getItem('campusmate_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('campusmate_lang')||'ar';document.documentElement.lang=l==='en'?'en':'ar';document.documentElement.dir=l==='en'?'ltr':'rtl';}catch(e){}})();
@@ -22,10 +23,11 @@
   <link rel="stylesheet" href="styles/leagues.css" />
 </head>
 <body data-page="leagues">
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">تخطي إلى المحتوى الرئيسي</a>
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <img src="assets/app-icon.png" alt="CampusMate" />
+        <img src="assets/app-icon.png" alt="CampusMate" width="34" height="34" decoding="async" />
         <span>CampusMate</span>
       </a>
 
@@ -54,12 +56,12 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Centered Editorial Hero -->
     <section class="lg-hero">
       <div class="container lg-hero-inner">
         <div class="wip-pill">
-          <span class="wip-dot"></span>
+          <span class="wip-dot" aria-hidden="true"></span>
           <span data-i18n="lgWipBadge">🚧 تحت التنفيذ · قريباً في التحديث القادم</span>
         </div>
         <h1 data-i18n="lgHeroTitle">دوري الشلة: المذاكرة بقت منافسة، واللي يقع يعزم على القهوة.</h1>
@@ -71,9 +73,9 @@
           <a href="index.html" class="btn btn-ghost" data-i18n="lgBackHome">الرجوع للموقع الرئيسي</a>
         </div>
         <div class="lg-hero-meta">
-          <span>✓ <em style="font-style:normal" data-i18n="lgMetaWeek">أسبوع الدوري: السبت ← الجمعة</em></span>
-          <span>✓ <em style="font-style:normal" data-i18n="lgMetaFair">مضاد للغش بحدود يومية</em></span>
-          <span>✓ <em style="font-style:normal" data-i18n="lgMetaFree">مجاني بالكامل</em></span>
+          <span><span aria-hidden="true">✓</span> <span data-i18n="lgMetaWeek">أسبوع الدوري: السبت ← الجمعة</span></span>
+          <span><span aria-hidden="true">✓</span> <span data-i18n="lgMetaFair">مضاد للغش بحدود يومية</span></span>
+          <span><span aria-hidden="true">✓</span> <span data-i18n="lgMetaFree">مجاني بالكامل</span></span>
         </div>
       </div>
     </section>
@@ -138,11 +140,11 @@
               <button type="button" class="sim-reset-link" id="simResetBtn" data-i18n="lgSimReset">إعادة ضبط المعاينة</button>
             </div>
 
-            <div class="lg-panel" style="flex: 1;">
+            <div class="lg-panel lg-panel-feed">
               <div class="lg-panel-head">
                 <span class="lg-panel-title" data-i18n="lgFeedTitle">🔔 إشعارات الدوري المباشرة</span>
               </div>
-              <div class="lg-feed-box" id="mockNudgeToast" data-i18n="lgMockToastDefault">
+              <div class="lg-feed-box" id="mockNudgeToast" aria-live="polite" data-i18n="lgMockToastDefault">
                 جرّب تضغط على زر "انكش 👋" جنب أي صاحب أو سجّل جلسة تركيز فوق وشوف اللي هيحصل!
               </div>
             </div>
@@ -270,9 +272,9 @@
             <div class="lg-side-card">
               <h3 data-i18n="lgAntiTitle">🛡️ حماية كاملة ضد الغش</h3>
               <ul class="anticheat-list">
-                <li><span>✓</span> <em style="font-style:normal" data-i18n="lgAnti1">مراجعة كل النقاط على السيرفر مباشرة</em></li>
-                <li><span>✓</span> <em style="font-style:normal" data-i18n="lgAnti2">منع تكرار نفس الكويز أو المهمة في نفس الأسبوع</em></li>
-                <li><span>✓</span> <em style="font-style:normal" data-i18n="lgAnti3">المهام الوهمية الفورية لا تُحتسب (شرط 10+ دقايق)</em></li>
+                <li><span aria-hidden="true">✓</span> <span data-i18n="lgAnti1">مراجعة كل النقاط على السيرفر مباشرة</span></li>
+                <li><span aria-hidden="true">✓</span> <span data-i18n="lgAnti2">منع تكرار نفس الكويز أو المهمة في نفس الأسبوع</span></li>
+                <li><span aria-hidden="true">✓</span> <span data-i18n="lgAnti3">المهام الوهمية الفورية لا تُحتسب (شرط 10+ دقايق)</span></li>
               </ul>
             </div>
           </div>
@@ -309,27 +311,27 @@
         <div class="nudge-studio">
           <div>
             <span class="lg-weapon-tag" data-i18n="lgNudgeTag">👋 نظام النكش</span>
-            <h3 style="font-size: 1.35rem; margin-bottom: 8px;" data-i18n="lgNudgeTitle">انكش صاحبك اللي نايم في العسل!</h3>
-            <p style="color: var(--text-secondary); font-size: 0.95rem;" data-i18n="lgNudgeDesc">
+            <h3 class="nudge-studio-title" data-i18n="lgNudgeTitle">انكش صاحبك اللي نايم في العسل!</h3>
+            <p class="nudge-studio-desc" data-i18n="lgNudgeDesc">
               اختار من 4 رسائل مصرية جاهزة تبعتها لصاحبك جوه التطبيق أو على واتساب مباشرة. وعشان مفيش إزعاج، مسموح بنكشة واحدة كل 6 ساعات لنفس الصاحب (بحد أقصى 10 نكشات يومياً).
             </p>
             <div class="nudge-tabs">
-              <button type="button" class="nudge-tab active" data-nudge-preset="wake_up" data-i18n="lgNudgeTab1">👋 اصحى!</button>
-              <button type="button" class="nudge-tab" data-nudge-preset="overtake" data-i18n="lgNudgeTab2">🔥 جاي وراك</button>
-              <button type="button" class="nudge-tab" data-nudge-preset="study_together" data-i18n="lgNudgeTab3">☕ نذاكر سوا</button>
-              <button type="button" class="nudge-tab" data-nudge-preset="cheer" data-i18n="lgNudgeTab4">💪 عاش يا بطل</button>
+              <button type="button" class="nudge-tab active" data-nudge-preset="wake_up" aria-pressed="true" data-i18n="lgNudgeTab1">👋 اصحى!</button>
+              <button type="button" class="nudge-tab" data-nudge-preset="overtake" aria-pressed="false" data-i18n="lgNudgeTab2">🔥 جاي وراك</button>
+              <button type="button" class="nudge-tab" data-nudge-preset="study_together" aria-pressed="false" data-i18n="lgNudgeTab3">☕ نذاكر سوا</button>
+              <button type="button" class="nudge-tab" data-nudge-preset="cheer" aria-pressed="false" data-i18n="lgNudgeTab4">💪 عاش يا بطل</button>
             </div>
           </div>
 
           <div class="nudge-notif-card">
             <div class="nudge-notif-top">
               <div class="nudge-notif-app">
-                <img src="assets/app-icon.png" alt="CampusMate" />
+                <img src="assets/app-icon.png" alt="CampusMate" width="22" height="22" loading="lazy" decoding="async" />
                 <span data-i18n="lgNudgePreviewLabel">CampusMate · نكشة جديدة</span>
               </div>
               <span class="nudge-notif-time" data-i18n="lgNudgeNow">الآن</span>
             </div>
-            <div class="nudge-notif-msg" id="nudgePreviewMsg"></div>
+            <div class="nudge-notif-msg" id="nudgePreviewMsg" aria-live="polite"></div>
             <div class="nudge-notif-foot" data-i18n="lgNudgePreviewMeta">بتوصل في صندوق النكشات جوه التطبيق + متاح إرسالها واتساب بضغطة واحدة.</div>
           </div>
         </div>
@@ -364,8 +366,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="brand" style="font-size: 1rem;">
-        <img src="assets/app-icon.png" alt="CampusMate" style="width: 26px; height: 26px; border-radius: 7px;" />
+      <div class="brand footer-brand">
+        <img src="assets/app-icon.png" alt="CampusMate" width="26" height="26" loading="lazy" decoding="async" />
         <span data-i18n="footerCopy">© 2026 CampusMate</span>
       </div>
       <div class="footer-links">
@@ -381,8 +383,8 @@
     </div>
   </footer>
 
-  <script src="scripts/config.js"></script>
-  <script src="scripts/i18n.js"></script>
-  <script src="scripts/app.js"></script>
+  <script src="scripts/config.js" defer></script>
+  <script src="scripts/i18n.js" defer></script>
+  <script src="scripts/app.js" defer></script>
 </body>
 </html>

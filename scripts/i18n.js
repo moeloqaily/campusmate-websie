@@ -1,7 +1,10 @@
+"use strict";
+
 window.CAMPUSMATE_I18N = {
   ar: {
     dir: "rtl",
     lang: "ar",
+    skipToContent: "تخطي إلى المحتوى الرئيسي",
     homePageTitle: "CampusMate — حياتك الجامعية، منظمة بذكاء",
     proBadge: "لوقت الامتحانات",
     navFeatures: "المميزات",
@@ -268,6 +271,7 @@ window.CAMPUSMATE_I18N = {
   en: {
     dir: "ltr",
     lang: "en",
+    skipToContent: "Skip to main content",
     homePageTitle: "CampusMate — Your university life, effortlessly organized",
     proBadge: "For Exam Season",
     navFeatures: "Features",

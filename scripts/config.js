@@ -1,3 +1,5 @@
+"use strict";
+
 /**
  * CampusMate Download Configuration
  * ---------------------------------
