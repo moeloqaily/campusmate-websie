@@ -175,17 +175,17 @@ button {
 .hero-app-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .hero-app-icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 16px;
+  width: 74px;
+  height: 74px;
+  border-radius: 19px;
   flex-shrink: 0;
   box-shadow:
-    0 14px 28px -8px rgba(111, 79, 214, 0.42),
+    0 16px 32px -8px rgba(111, 79, 214, 0.44),
     inset 0 1px 1px rgba(255, 255, 255, 0.25);
 }
 
@@ -193,11 +193,11 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
+  gap: 6px;
 }
 
 .hero-app-name {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1;
