@@ -8,6 +8,7 @@
     (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   let activeDemo = "exam";
   let activePhoneScreen = "home";
+  let activeNudgePreset = "wake_up";
 
   function applyTheme(theme) {
     currentTheme = theme;
@@ -37,6 +38,24 @@
     });
   }
 
+  function renderNudgePreset() {
+    const dict = window.CAMPUSMATE_I18N[currentLang] || window.CAMPUSMATE_I18N.ar;
+    const msgEl = document.getElementById("nudgePreviewMsg");
+    if (!msgEl) return;
+
+    const map = {
+      wake_up: dict.lgNudgeMsgWake,
+      overtake: dict.lgNudgeMsgOvertake,
+      study_together: dict.lgNudgeMsgTogether,
+      cheer: dict.lgNudgeMsgCheer,
+    };
+    msgEl.textContent = map[activeNudgePreset] || dict.lgNudgeMsgWake;
+
+    document.querySelectorAll("[data-nudge-preset]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-nudge-preset") === activeNudgePreset);
+    });
+  }
+
   function renderPhoneScreen(screenName) {
     activePhoneScreen = screenName || "home";
     document.querySelectorAll("[data-phone-screen]").forEach((panel) => {
@@ -55,6 +74,10 @@
     document.documentElement.lang = dict.lang;
     document.documentElement.dir = dict.dir;
     localStorage.setItem(STORAGE_LANG, currentLang);
+
+    if (document.body && document.body.getAttribute("data-page") === "leagues" && dict.lgPageTitle) {
+      document.title = dict.lgPageTitle;
+    }
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -81,6 +104,7 @@
     if (langBtn) langBtn.textContent = currentLang === "ar" ? "EN" : "عربي";
 
     renderDemo();
+    renderNudgePreset();
   }
 
   function wireDownloadLinks() {
@@ -113,6 +137,31 @@
       btn.addEventListener("click", () => {
         activeDemo = btn.getAttribute("data-demo") || "exam";
         renderDemo();
+      });
+    });
+
+    document.querySelectorAll("[data-nudge-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeNudgePreset = btn.getAttribute("data-nudge-preset") || "wake_up";
+        renderNudgePreset();
+      });
+    });
+
+    document.querySelectorAll("[data-mock-nudge]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dict = window.CAMPUSMATE_I18N[currentLang] || window.CAMPUSMATE_I18N.ar;
+        const target = btn.getAttribute("data-mock-target");
+        const toast = document.getElementById("mockNudgeToast");
+        const map = {
+          p1: dict.lgMockNudgeP1,
+          p2: dict.lgMockNudgeP2,
+          p4: dict.lgMockNudgeP4,
+        };
+        if (toast && target && map[target]) {
+          toast.textContent = map[target];
+        }
+        btn.classList.add("sent");
+        btn.textContent = "✓";
       });
     });
 

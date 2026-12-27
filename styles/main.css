@@ -160,6 +160,59 @@ button {
   font-size: 0.9rem;
 }
 
+/* Distinctive Study Leagues Entry Button & Nav Pill */
+.nav-league-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(111, 79, 214, 0.14));
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: var(--text-primary) !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-league-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(245, 158, 11, 0.75);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
+}
+
+.soon-chip {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: #F59E0B;
+  color: #18181D;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.btn-league {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(95, 69, 184, 0.14));
+  color: var(--text-primary);
+  border: 1.5px solid rgba(245, 158, 11, 0.52);
+  box-shadow: 0 8px 24px -8px rgba(245, 158, 11, 0.34);
+}
+
+.btn-league:hover {
+  transform: translateY(-1px);
+  border-color: #F59E0B;
+  box-shadow: 0 12px 28px -8px rgba(245, 158, 11, 0.48);
+}
+
+.btn-league-badge {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: #F59E0B;
+  color: #18181D;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
 /* Hero */
 .hero {
   padding: 72px 0 88px;

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دوري الشلة — CampusMate (تحت التنفيذ)</title>
+  <meta
+    name="description"
+    content="تعرّف على نظام دوري الشلة القادم في CampusMate: منافسة مذاكرة أسبوعية مع صحابك، نقاط XP حقيقية، ساعة مضاعفة 2x، ونظام النكش."
+  />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/leagues.css" />
+</head>
+<body data-page="leagues">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/app-icon.png" alt="CampusMate" />
+        <span>CampusMate</span>
+      </a>
+
+      <nav class="nav-links" aria-label="League Sections">
+        <a href="index.html" data-i18n="lgNavHome">الرئيسية</a>
+        <a href="#how-it-works" data-i18n="lgNavHow">إزاي بيشتغل؟</a>
+        <a href="#xp-rules" data-i18n="lgNavXp">نظام النقاط</a>
+        <a href="#power-nudge" data-i18n="lgNavMechanics">ساعة 2x والنكش</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="icon-btn" type="button" aria-label="Switch Language">EN</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Theme">🌙</button>
+        <a href="index.html#download" data-apk-download class="btn btn-primary btn-sm" data-i18n="navDownload">تحميل للأندرويد</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Interactive Preview -->
+    <section class="league-hero">
+      <div class="container league-hero-grid">
+        <div>
+          <div class="wip-pill">
+            <span class="wip-dot"></span>
+            <span data-i18n="lgWipBadge">🚧 تحت التنفيذ · قريباً في التحديث القادم</span>
+          </div>
+          <h1 data-i18n="lgHeroTitle">دوري الشلة: المذاكرة بقت منافسة، واللي يقع يعزم على القهوة.</h1>
+          <p class="league-hero-sub" data-i18n="lgHeroSub">
+            اعمل دوري خاص مع صحابك، حددوا رهان الأسبوع، اجمعوا نقاط حقيقية من مذاكرتكم من السبت للجمعة، وانكش صاحبك اللي نايم في العسل!
+          </p>
+          <div class="hero-cta">
+            <a href="#xp-rules" class="btn btn-primary" data-i18n="lgHeroCtaRules">شوف نظام النقاط</a>
+            <a href="index.html" class="btn btn-ghost" data-i18n="lgBackHome">الرجوع للموقع الرئيسي</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ <em style="font-style:normal" data-i18n="lgMetaWeek">أسبوع الدوري: السبت ← الجمعة</em></span>
+            <span>✓ <em style="font-style:normal" data-i18n="lgMetaFair">مضاد للغش بحدود يومية</em></span>
+            <span>✓ <em style="font-style:normal" data-i18n="lgMetaFree">مجاني بالكامل</em></span>
+          </div>
+        </div>
+
+        <!-- Interactive Mock League Board -->
+        <div class="league-board-card" aria-label="Interactive League Preview">
+          <div class="board-top">
+            <div>
+              <div class="board-title">
+                <span>🏆</span>
+                <span data-i18n="lgMockName">شلة هندسة — دفعة 27</span>
+              </div>
+              <div class="board-meta" data-i18n="lgMockMeta">معاينة تفاعلية · جرّب تنكش صحابك 👇</div>
+            </div>
+            <span class="board-timer" data-i18n="lgMockTimer">باقي 3 أيام · 14 س</span>
+          </div>
+
+          <div class="board-stake">
+            <span>🎯</span>
+            <span data-i18n="lgMockStake">رهان الأسبوع: المركز الأخير يعزم الشلة على قهوة ☕</span>
+          </div>
+
+          <div class="board-rows">
+            <div class="board-row top-row">
+              <div class="board-player">
+                <span class="board-rank">🥇</span>
+                <span class="board-avatar" style="background: #5F45B8;">أ</span>
+                <div class="board-name-wrap">
+                  <div class="board-name">
+                    <span data-i18n="lgMockP1">أحمد طارق</span>
+                    <span class="tag-2x">⚡ 2x</span>
+                  </div>
+                  <div class="board-sub" data-i18n="lgMockP1Sub">سلسلة 8 أيام 🔥 · بطل الأسبوع الماضي</div>
+                </div>
+              </div>
+              <div class="board-right">
+                <span class="board-xp">420 XP</span>
+                <button type="button" class="nudge-mini-btn" data-mock-nudge="cheer" data-mock-target="p1">💪</button>
+              </div>
+            </div>
+
+            <div class="board-row">
+              <div class="board-player">
+                <span class="board-rank">🥈</span>
+                <span class="board-avatar" style="background: #1E7A5A;">س</span>
+                <div class="board-name-wrap">
+                  <div class="board-name" data-i18n="lgMockP2">سارة محمود</div>
+                  <div class="board-sub" data-i18n="lgMockP2Sub">سلسلة 5 أيام · +85 XP النهاردة</div>
+                </div>
+              </div>
+              <div class="board-right">
+                <span class="board-xp">390 XP</span>
+                <button type="button" class="nudge-mini-btn" data-mock-nudge="overtake" data-mock-target="p2">🔥</button>
+              </div>
+            </div>
+
+            <div class="board-row">
+              <div class="board-player">
+                <span class="board-rank">🥉</span>
+                <span class="board-avatar" style="background: #2563EB;">م</span>
+                <div class="board-name-wrap">
+                  <div class="board-name" data-i18n="lgMockP3">أنت (محمد)</div>
+                  <div class="board-sub" data-i18n="lgMockP3Sub">سلسلة 4 أيام · فرق 35 نقطة عن الثاني</div>
+                </div>
+              </div>
+              <div class="board-right">
+                <span class="board-xp">355 XP</span>
+              </div>
+            </div>
+
+            <div class="board-row danger-row">
+              <div class="board-player">
+                <span class="board-rank">4</span>
+                <span class="board-avatar" style="background: #DC2626;">ي</span>
+                <div class="board-name-wrap">
+                  <div class="board-name">
+                    <span data-i18n="lgMockP4">يوسف هاني</span>
+                    <span class="tag-danger" data-i18n="lgDangerTag">🚨 منطقة الخطر</span>
+                  </div>
+                  <div class="board-sub" data-i18n="lgMockP4Sub">0 XP النهاردة · نايم في العسل</div>
+                </div>
+              </div>
+              <div class="board-right">
+                <span class="board-xp" style="color: var(--league-danger);">110 XP</span>
+                <button type="button" class="nudge-mini-btn" data-mock-nudge="wake_up" data-mock-target="p4">👋</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="board-toast" id="mockNudgeToast" data-i18n="lgMockToastDefault">
+            اضغط على 👋 أو 🔥 جنب أي صاحب عشان تشوف رسالة النكش اللي هتوصلّه!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="lgHowEyebrow">الفكرة ببساطة</span>
+          <h2 data-i18n="lgHowTitle">4 خطوات تحوّل الشلة لفريق مذاكرة ناري.</h2>
+          <p data-i18n="lgHowSub">من غير جداول معقدة ولا تسجيل يدوي — أنت بس بتذاكر طبيعي والتطبيق بيحسبلك النقاط أوتوماتيك.</p>
+        </div>
+
+        <div class="league-steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3 data-i18n="lgStep1T">اعمل دوري للشلة</h3>
+            <p data-i18n="lgStep1D">سمّي الدوري، اكتب رهان الأسبوع (عزومة قهوة أو شاورما)، وابعت كود الدعوة لصحابك.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3 data-i18n="lgStep2T">ذاكر واجمع XP</h3>
+            <p data-i18n="lgStep2D">كل جلسة تركيز، كويز AI، مهمة خلّصتها، أو ملف شاركته في المكتبة بيزود رصيدك لحظياً.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3 data-i18n="lgStep3T">العب بذكاء</h3>
+            <p data-i18n="lgStep3D">فعّل ساعة الـ 2x في وقت ذروتك عشان تقلب الترتيب، وانكش صاحبك اللي مكسل يفتح كتاب.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3 data-i18n="lgStep4T">تتويج بطل الأسبوع</h3>
+            <p data-i18n="lgStep4D">الأسبوع بيبدأ السبت ويخلص الجمعة 11:59 م — الأول يتوّج بكأس الأسبوع والأخير يدفع الرهان!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- XP Rules & Anti-cheat -->
+    <section id="xp-rules" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="lgXpEyebrow">نظام النقاط (XP)</span>
+          <h2 data-i18n="lgXpTitle">كل مجهود حقيقي له قيمته، ومفيش مجال للغش.</h2>
+          <p data-i18n="lgXpSub">النقاط بتتحسب من السيرفر مباشرة بناءً على نشاطك الفعلي جوه CampusMate.</p>
+        </div>
+
+        <div class="xp-grid">
+          <article class="xp-card">
+            <div class="xp-card-top">
+              <h3 data-i18n="lgXp1T">⏱️ جلسة تركيز (25+ دقيقة)</h3>
+              <span class="xp-badge">+25 XP</span>
+            </div>
+            <p data-i18n="lgXp1D">أكمل جلسة بومودورو واحدة على الأقل (25 دقيقة أو أكتر) في مؤقت التركيز.</p>
+            <div class="xp-cap" data-i18n="lgXp1Cap">الحد اليومي: 5 جلسات / يوم</div>
+          </article>
+
+          <article class="xp-card">
+            <div class="xp-card-top">
+              <h3 data-i18n="lgXp2T">✦ حل كويز AI Study Studio</h3>
+              <span class="xp-badge">+10 / +15 XP</span>
+            </div>
+            <p data-i18n="lgXp2D">تحصل على +10 XP لو جبت 50% فأكثر، وتقفز لـ +15 XP لو جبت 80% فأكثر!</p>
+            <div class="xp-cap" data-i18n="lgXp2Cap">الحد اليومي: 4 كويزات / يوم</div>
+          </article>
+
+          <article class="xp-card">
+            <div class="xp-card-top">
+              <h3 data-i18n="lgXp3T">🔥 بونص الاستمرارية اليومي</h3>
+              <span class="xp-badge gold">+15 / +25 XP</span>
+            </div>
+            <p data-i18n="lgXp3D">يتحسب أوتوماتيك مع أول نشاط يومي، ويرتفع لـ +25 XP لما توصل لـ 7 أيام متواصلة.</p>
+            <div class="xp-cap" data-i18n="lgXp3Cap">مرة واحدة يومياً تلقائياً</div>
+          </article>
+
+          <article class="xp-card">
+            <div class="xp-card-top">
+              <h3 data-i18n="lgXp4T">📚 مشاركة في مكتبة الدفعة</h3>
+              <span class="xp-badge">+10 XP</span>
+            </div>
+            <p data-i18n="lgXp4D">ساعد دفعتك وارفع رابط ملخص، محاضرة، أو امتحان سابق في مكتبة الغرفة.</p>
+            <div class="xp-cap" data-i18n="lgXp4Cap">الحد اليومي: مشاركتين / يوم</div>
+          </article>
+
+          <article class="xp-card">
+            <div class="xp-card-top">
+              <h3 data-i18n="lgXp5T">✅ إنهاء مهمة دراسية</h3>
+              <span class="xp-badge">+5 XP</span>
+            </div>
+            <p data-i18n="lgXp5D">خلّص مهامك اليومية عشان تلم نقط إضافية وتقفل يومك صح.</p>
+            <div class="xp-cap" data-i18n="lgXp5Cap">الحد اليومي: 4 مهام · عمر المهمة 10+ دقايق</div>
+          </article>
+
+          <article class="xp-card" style="border-color: var(--league-gold-border);">
+            <div class="xp-card-top">
+              <h3 data-i18n="lgXp6T">⚡ مضاعف ساعة القوة</h3>
+              <span class="xp-badge gold">2x XP</span>
+            </div>
+            <p data-i18n="lgXp6D">أي جلسة تركيز أو كويز أو مهمة خلال الـ 60 دقيقة بتتحسب بضعف النقاط!</p>
+            <div class="xp-cap" data-i18n="lgXp6Cap">متاحة مرة واحدة كل أسبوع</div>
+          </article>
+        </div>
+
+        <div class="anticheat-bar">
+          <div class="anticheat-icon">🛡️</div>
+          <div>
+            <strong data-i18n="lgAntiTitle">حماية كاملة ضد الغش (Anti-Cheat)</strong>
+            <p data-i18n="lgAntiDesc">
+              كل النقاط بتتراجع على السيرفر: مفيش تكرار لنفس الكويز أو المهمة في نفس الأسبوع، المهام الوهمية اللي تتعمل وتتقفل فوراً ما بتتحسبش (لازم يعدّي عليها 10 دقايق)، وفيه حد يومي عادل لكل نشاط.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Mechanics -->
+    <section id="power-nudge" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="lgMechEyebrow">أسلحة المنافسة</span>
+          <h2 data-i18n="lgMechTitle">تفاصيل صغيرة تخلي الدوري ممتع وميتنسيش.</h2>
+        </div>
+
+        <div class="mechanics-grid">
+          <article class="mechanic-card">
+            <span class="mechanic-tag gold" data-i18n="lgPhTag">⚡ مرة في الأسبوع</span>
+            <h3 data-i18n="lgPhTitle">ساعة القوة (Power Hour 2x)</h3>
+            <p data-i18n="lgPhDesc">
+              عندك 60 دقيقة ذهبية واحدة كل أسبوع. فعّلها قبل ما تبدأ جلسة مذاكرة تقيلة أو تحل كويزات، وكل نقطة تجيبها تتضرب في 2 — سلاحك السري للريمونتادا ليلة الجمعة!
+            </p>
+          </article>
+
+          <article class="mechanic-card">
+            <span class="mechanic-tag" data-i18n="lgStakeTag">🎯 تحدي الشلة</span>
+            <h3 data-i18n="lgStakeTitle">رهان الأسبوع ومنطقة الخطر 🚨</h3>
+            <p data-i18n="lgStakeDesc">
+              صاحب الدوري يقدر يكتب ويعدّل رهان الأسبوع في أي وقت، والمركز الأخير بيتعلّم عليه بـ "منطقة الخطر" — ومعاك زرار مشاركة ينزل الترتيب لايف على جروب الواتساب بضغطة واحدة.
+            </p>
+          </article>
+
+          <article class="mechanic-card full">
+            <div>
+              <span class="mechanic-tag" data-i18n="lgNudgeTag">👋 نظام النكش</span>
+              <h3 data-i18n="lgNudgeTitle">انكش صاحبك اللي نايم في العسل!</h3>
+              <p data-i18n="lgNudgeDesc">
+                اختار من 4 رسائل مصرية جاهزة تبعتها لصاحبك جوه التطبيق أو على واتساب مباشرة. وعشان مفيش إزعاج، مسموح بنشاط نكش واحد كل 6 ساعات لنفس الصاحب (بحد أقصى 10 نكشات يومياً).
+              </p>
+              <div class="nudge-tabs">
+                <button type="button" class="nudge-tab active" data-nudge-preset="wake_up" data-i18n="lgNudgeTab1">👋 اصحى!</button>
+                <button type="button" class="nudge-tab" data-nudge-preset="overtake" data-i18n="lgNudgeTab2">🔥 جاي وراك</button>
+                <button type="button" class="nudge-tab" data-nudge-preset="study_together" data-i18n="lgNudgeTab3">☕ نذاكر سوا</button>
+                <button type="button" class="nudge-tab" data-nudge-preset="cheer" data-i18n="lgNudgeTab4">💪 عاش يا بطل</button>
+              </div>
+            </div>
+
+            <div class="nudge-preview-box">
+              <span class="nudge-preview-label" data-i18n="lgNudgePreviewLabel">معاينة الرسالة</span>
+              <div class="nudge-preview-msg" id="nudgePreviewMsg"></div>
+              <div class="nudge-preview-meta" data-i18n="lgNudgePreviewMeta">بتوصل في صندوق النكشات جوه التطبيق + متاح إرسالها واتساب بضغطة واحدة.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Under Construction Launch Notice -->
+    <section class="section">
+      <div class="container">
+        <div class="wip-band">
+          <div class="wip-pill" style="margin-bottom: 16px;">
+            <span class="wip-dot"></span>
+            <span data-i18n="lgWipBottomBadge">🚧 تحت التنفيذ والاختبار حالياً</span>
+          </div>
+          <h2 data-i18n="lgWipBottomTitle">دوري الشلة هينزل قريباً جوه التطبيق تلقائياً!</h2>
+          <p data-i18n="lgWipBottomSub">
+            بنراجع حالياً آخر تفاصيل النظام عشان ينزل بأعلى جودة وثبات. نزّل CampusMate دلوقتي عشان أول ما الدوري يتفعّل يوصلك تلقائياً بتحديث OTA من غير ما تعيد تحميل التطبيق.
+          </p>
+          <div class="wip-actions">
+            <a href="index.html#download" data-apk-download class="btn btn-primary" data-i18n="lgWipDownload">حمّل CampusMate وكن أول من يجربه</a>
+            <a href="index.html" class="btn btn-ghost" data-i18n="lgBackHome">الرجوع للموقع الرئيسي</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand" style="font-size: 1rem;">
+        <img src="assets/app-icon.png" alt="CampusMate" style="width: 26px; height: 26px; border-radius: 7px;" />
+        <span data-i18n="footerCopy">© 2026 CampusMate</span>
+      </div>
+      <div class="footer-credit">
+        <span data-i18n="footerCredit">تطوير</span>
+        <strong data-i18n="footerFounder">محمد العقيلي · Founder &amp; CEO</strong>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/config.js"></script>
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
