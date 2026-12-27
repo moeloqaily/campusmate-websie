@@ -10,6 +10,22 @@
   let activePhoneScreen = "home";
   let activeNudgePreset = "wake_up";
 
+  // Interactive League Preview State
+  const INITIAL_PLAYERS = [
+    { id: "p1", nameKey: "lgMockP1", initialAr: "أ", initialEn: "A", color: "#5F45B8", xp: 420, streak: 8, power: true, isMe: false, nudgeEmoji: "💪" },
+    { id: "p2", nameKey: "lgMockP2", initialAr: "س", initialEn: "S", color: "#1E7A5A", xp: 390, streak: 5, power: false, isMe: false, nudgeEmoji: "🔥" },
+    { id: "p3", nameKey: "lgMockP3", initialAr: "م", initialEn: "Y", color: "#2563EB", xp: 355, streak: 4, power: false, isMe: true, nudgeEmoji: "" },
+    { id: "p4", nameKey: "lgMockP4", initialAr: "ي", initialEn: "Y", color: "#DC2626", xp: 110, streak: 0, power: false, isMe: false, nudgeEmoji: "👋" },
+  ];
+
+  let simPlayers = INITIAL_PLAYERS.map((p) => ({ ...p }));
+  let simPowerActive = false;
+  let simNudged = new Set();
+
+  function getDict() {
+    return window.CAMPUSMATE_I18N[currentLang] || window.CAMPUSMATE_I18N.ar;
+  }
+
   function applyTheme(theme) {
     currentTheme = theme;
     document.documentElement.setAttribute("data-theme", theme);
@@ -19,7 +35,7 @@
   }
 
   function renderDemo() {
-    const dict = window.CAMPUSMATE_I18N[currentLang] || window.CAMPUSMATE_I18N.ar;
+    const dict = getDict();
     const userEl = document.getElementById("demoUserMsg");
     const botEl = document.getElementById("demoBotMsg");
     if (!userEl || !botEl) return;
@@ -39,7 +55,7 @@
   }
 
   function renderNudgePreset() {
-    const dict = window.CAMPUSMATE_I18N[currentLang] || window.CAMPUSMATE_I18N.ar;
+    const dict = getDict();
     const msgEl = document.getElementById("nudgePreviewMsg");
     if (!msgEl) return;
 
@@ -56,6 +72,150 @@
     });
   }
 
+  function setLeagueFeed(message, highlight) {
+    const toast = document.getElementById("mockNudgeToast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.toggle("highlight", Boolean(highlight));
+  }
+
+  function renderLeagueBoard() {
+    const podiumEl = document.getElementById("lgPodium");
+    const rowsEl = document.getElementById("lgStandingsRows");
+    if (!podiumEl || !rowsEl) return;
+
+    const dict = getDict();
+    const sorted = [...simPlayers].sort((a, b) => b.xp - a.xp);
+    const maxXp = Math.max(sorted[0]?.xp || 1, 1);
+
+    // Visual Podium: [2nd, 1st, 3rd]
+    const podiumOrder = [
+      { player: sorted[1], rank: 2, medal: "🥈" },
+      { player: sorted[0], rank: 1, medal: "👑" },
+      { player: sorted[2], rank: 3, medal: "🥉" },
+    ];
+
+    podiumEl.innerHTML = podiumOrder
+      .map(({ player, rank, medal }) => {
+        const name = dict[player.nameKey] || "";
+        const avatarChar = currentLang === "ar" ? player.initialAr : player.initialEn;
+        return `
+          <div class="podium-slot rank-${rank}">
+            <span class="podium-crown">${medal}</span>
+            <span class="podium-avatar" style="background:${player.color};">${avatarChar}</span>
+            <div class="podium-name">${name}</div>
+            <div class="podium-xp">${player.xp} XP</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    // Ranked Rows
+    rowsEl.innerHTML = sorted
+      .map((player, idx) => {
+        const rank = idx + 1;
+        const isLast = idx === sorted.length - 1;
+        const isTop = rank === 1;
+        const pct = Math.max(12, Math.round((player.xp / maxXp) * 100));
+        const name = dict[player.nameKey] || "";
+        const avatarChar = currentLang === "ar" ? player.initialAr : player.initialEn;
+        const isPowerOn = player.isMe ? simPowerActive : player.power;
+        const alreadyNudged = simNudged.has(player.id);
+
+        const rowClasses = [
+          "lg-row",
+          isTop ? "is-top" : "",
+          player.isMe ? "is-me" : "",
+          isLast ? "is-danger" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        const chips = [];
+        if (player.isMe) chips.push(`<span class="lg-chip primary">${dict.lgYouChip}</span>`);
+        if (isPowerOn) chips.push(`<span class="lg-chip gold">⚡ 2x</span>`);
+        if (isLast) chips.push(`<span class="lg-chip danger">${dict.lgDangerTag}</span>`);
+
+        const metaText =
+          player.streak > 0
+            ? `${player.streak} ${dict.lgStreakSuffix}`
+            : dict.lgNoActivity;
+
+        const nudgeBtnHtml = player.isMe
+          ? ""
+          : `<button type="button" class="lg-nudge-btn ${alreadyNudged ? "sent" : ""}" data-sim-nudge="${player.id}">
+               <span>${alreadyNudged ? "✓" : player.nudgeEmoji}</span>
+               <span class="nudge-label">${alreadyNudged ? dict.lgNudgeSent : dict.lgNudgeBtn}</span>
+             </button>`;
+
+        return `
+          <div class="${rowClasses}">
+            <div class="lg-rank-num">#${rank}</div>
+            <div class="lg-row-avatar" style="background:${player.color};">${avatarChar}</div>
+            <div class="lg-row-main">
+              <div class="lg-row-top">
+                <span class="lg-row-name">${name}</span>
+                ${chips.join("")}
+              </div>
+              <div class="lg-bar-track">
+                <div class="lg-bar-fill" style="width:${pct}%;"></div>
+              </div>
+              <div class="lg-row-meta">${metaText}</div>
+            </div>
+            <div class="lg-row-right">
+              <span class="lg-row-xp">${player.xp} XP</span>
+              ${nudgeBtnHtml}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    // Bind Nudge buttons inside freshly rendered rows
+    rowsEl.querySelectorAll("[data-sim-nudge]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.getAttribute("data-sim-nudge");
+        if (!pid) return;
+        simNudged.add(pid);
+        const msgMap = {
+          p1: dict.lgMockNudgeP1,
+          p2: dict.lgMockNudgeP2,
+          p4: dict.lgMockNudgeP4,
+        };
+        if (msgMap[pid]) setLeagueFeed(msgMap[pid], true);
+        renderLeagueBoard();
+      });
+    });
+
+    // Update simulator buttons
+    const powerBtn = document.getElementById("simPowerBtn");
+    const powerState = document.getElementById("simPowerState");
+    const focusXp = document.getElementById("simFocusXp");
+    const quizXp = document.getElementById("simQuizXp");
+    if (powerBtn) powerBtn.classList.toggle("active", simPowerActive);
+    if (powerState) powerState.textContent = simPowerActive ? "ON ⚡" : "OFF";
+    if (focusXp) focusXp.textContent = simPowerActive ? "+50 XP" : "+25 XP";
+    if (quizXp) quizXp.textContent = simPowerActive ? "+30 XP" : "+15 XP";
+  }
+
+  function addSimXp(baseAmount) {
+    const dict = getDict();
+    const gained = simPowerActive ? baseAmount * 2 : baseAmount;
+    const me = simPlayers.find((p) => p.isMe);
+    if (!me) return;
+
+    const prevRank = [...simPlayers].sort((a, b) => b.xp - a.xp).findIndex((p) => p.isMe) + 1;
+    me.xp += gained;
+    const nextRank = [...simPlayers].sort((a, b) => b.xp - a.xp).findIndex((p) => p.isMe) + 1;
+
+    renderLeagueBoard();
+    if (nextRank === 1 && prevRank > 1) {
+      setLeagueFeed(dict.lgSimMsgRank1, true);
+    } else {
+      setLeagueFeed((dict.lgSimMsgGain || "+{xp} XP").replace("{xp}", String(gained)), true);
+    }
+  }
+
   function renderPhoneScreen(screenName) {
     activePhoneScreen = screenName || "home";
     document.querySelectorAll("[data-phone-screen]").forEach((panel) => {
@@ -70,7 +230,7 @@
 
   function applyLang(lang) {
     currentLang = lang === "en" ? "en" : "ar";
-    const dict = window.CAMPUSMATE_I18N[currentLang];
+    const dict = getDict();
     document.documentElement.lang = dict.lang;
     document.documentElement.dir = dict.dir;
     localStorage.setItem(STORAGE_LANG, currentLang);
@@ -105,6 +265,7 @@
 
     renderDemo();
     renderNudgePreset();
+    renderLeagueBoard();
   }
 
   function wireDownloadLinks() {
@@ -147,23 +308,36 @@
       });
     });
 
-    document.querySelectorAll("[data-mock-nudge]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const dict = window.CAMPUSMATE_I18N[currentLang] || window.CAMPUSMATE_I18N.ar;
-        const target = btn.getAttribute("data-mock-target");
-        const toast = document.getElementById("mockNudgeToast");
-        const map = {
-          p1: dict.lgMockNudgeP1,
-          p2: dict.lgMockNudgeP2,
-          p4: dict.lgMockNudgeP4,
-        };
-        if (toast && target && map[target]) {
-          toast.textContent = map[target];
-        }
-        btn.classList.add("sent");
-        btn.textContent = "✓";
+    const simPowerBtn = document.getElementById("simPowerBtn");
+    if (simPowerBtn) {
+      simPowerBtn.addEventListener("click", () => {
+        simPowerActive = !simPowerActive;
+        const dict = getDict();
+        renderLeagueBoard();
+        setLeagueFeed(simPowerActive ? dict.lgSimMsgPowerOn : dict.lgSimMsgPowerOff, simPowerActive);
       });
-    });
+    }
+
+    const simFocusBtn = document.getElementById("simFocusBtn");
+    if (simFocusBtn) {
+      simFocusBtn.addEventListener("click", () => addSimXp(25));
+    }
+
+    const simQuizBtn = document.getElementById("simQuizBtn");
+    if (simQuizBtn) {
+      simQuizBtn.addEventListener("click", () => addSimXp(15));
+    }
+
+    const simResetBtn = document.getElementById("simResetBtn");
+    if (simResetBtn) {
+      simResetBtn.addEventListener("click", () => {
+        simPlayers = INITIAL_PLAYERS.map((p) => ({ ...p }));
+        simPowerActive = false;
+        simNudged = new Set();
+        renderLeagueBoard();
+        setLeagueFeed(getDict().lgSimMsgReset, false);
+      });
+    }
 
     document.querySelectorAll("[data-phone-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
