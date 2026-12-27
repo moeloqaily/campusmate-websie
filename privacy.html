@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5F45B8" />
+  <title>سياسة الخصوصية وحذف الحساب — CampusMate</title>
+  <meta
+    name="description"
+    content="سياسة الخصوصية الكاملة لتطبيق CampusMate وإجراءات حذف الحساب والبيانات السحابية نهائياً."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="سياسة الخصوصية وحذف الحساب — CampusMate" />
+  <meta property="og:description" content="تعرّف على كيفية حماية بياناتك المحلية والسحابية في CampusMate وطريقة حذف حسابك نهائياً." />
+  <meta property="og:image" content="assets/app-icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('campusmate_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('campusmate_lang')||'ar';document.documentElement.lang=l==='en'?'en':'ar';document.documentElement.dir=l==='en'?'ltr':'rtl';}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/privacy.css" />
+</head>
+<body data-page="privacy">
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">تخطي إلى المحتوى الرئيسي</a>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/app-icon.png" alt="CampusMate" width="34" height="34" decoding="async" />
+        <span>CampusMate</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Privacy Navigation">
+        <a href="index.html" data-i18n="lgNavHome">الرئيسية</a>
+        <a href="#local-data" data-i18n="prNavLocal">البيانات المحلية</a>
+        <a href="#cloud-ai" data-i18n="prNavCloud">السحابة والـ AI</a>
+        <a href="#delete-account" data-i18n="prNavDelete">حذف الحساب</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="icon-btn" type="button" aria-label="Switch Language">EN</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Theme">🌙</button>
+        <a href="index.html#download" data-apk-download class="btn btn-primary btn-sm nav-dl-btn" data-i18n="navDownload">تحميل للأندرويد</a>
+        <button id="menuToggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="index.html" data-i18n="lgNavHome">الرئيسية</a>
+        <a href="#local-data" data-i18n="prNavLocal">البيانات المحلية</a>
+        <a href="#cloud-ai" data-i18n="prNavCloud">السحابة والـ AI</a>
+        <a href="#delete-account" data-i18n="prNavDelete">حذف الحساب</a>
+        <a href="index.html#download" data-apk-download class="btn btn-primary" data-i18n="navDownload">تحميل للأندرويد</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="pr-hero">
+      <div class="container pr-hero-inner">
+        <span class="pr-eyebrow" data-i18n="prEyebrow">الخصوصية وأمان البيانات</span>
+        <h1 data-i18n="prTitle">سياسة الخصوصية وحذف الحساب</h1>
+        <p class="pr-hero-sub" data-i18n="prSub">
+          تطبيق CampusMate مصمم ليعمل أولاً بدون إنترنت، مع شفافية كاملة حول البيانات المحلية، الميزات السحابية الاختيارية، وطريقة حذف حسابك نهائياً في أي وقت.
+        </p>
+        <p class="pr-meta" data-i18n="prUpdated">آخر تحديث: ديسمبر 2026 · المطوّر: محمد العقيلي (CampusMate)</p>
+      </div>
+    </section>
+
+    <section class="pr-section">
+      <div class="container pr-grid">
+        <article id="local-data" class="pr-card">
+          <h2 data-i18n="prS1Title">1. البيانات المحلية (أوفلاين بالكامل)</h2>
+          <p data-i18n="prS1Body">
+            تُحفظ جداولك الدراسية، المواد، المهام، الغياب، الدرجات، الـ GPA، خطة المذاكرة، والأذكار محلياً داخل قاعدة بيانات SQLite على جهازك فقط. لا نقوم برفع هذه البيانات إلى أي خادم خارجي ولا نبيعها أو نشاركها مع أي طرف ثالث أو شبكات إعلانية.
+          </p>
+        </article>
+
+        <article id="cloud-ai" class="pr-card">
+          <h2 data-i18n="prS2Title">2. الحساب السحابي والميزات الاختيارية</h2>
+          <p data-i18n="prS2Body">
+            عند اختيارك استخدام غرف الدفعة أو دوري الشلة أو مزامنة Pro، يتم إنشاء حساب عبر Supabase Auth (بالبريد الإلكتروني أو تسجيل الدخول عبر Google) وتخزين اسم العرض، لون/صورة الملف الشخصي، رسائل الغرف، نقاط الدوري، والروابط المشاركة في مكتبة الدفعة لتشغيل هذه الميزات فقط.
+          </p>
+        </article>
+
+        <article class="pr-card">
+          <h2 data-i18n="prS3Title">3. معالجة الذكاء الاصطناعي (MoMate و AI Study Studio)</h2>
+          <p data-i18n="prS3Body">
+            عند إرسال سؤال لـ MoMate أو رفع محاضرة في AI Study Studio، يُرسل المحتوى بشكل آمن ومشفر عبر Supabase Edge Functions إلى واجهة Gemini API لتوليد الملخصات والاختبارات والردود فقط، ثم تُحفظ مخرجات الدراسة محلياً على جهازك. لا نستخدم بياناتك لأغراض إعلانية.
+          </p>
+        </article>
+
+        <article class="pr-card">
+          <h2 data-i18n="prS4Title">4. أذونات أندرويد واستخدامها</h2>
+          <p data-i18n="prS4Body">
+            الإنترنت: لمزامنة الغرف والدوري والـ AI الاختيارية فقط. الإشعارات: لتنبيهات المحاضرات، المهام، مؤقت التركيز، والأذكار. الكاميرا والصور: اختيارية لالتقاط صور السبورة أو إرسال مسألة لـ MoMate. الميكروفون: اختياري لتسجيل الرسائل الصوتية داخل غرف الدفعة فقط.
+          </p>
+        </article>
+
+        <article class="pr-card">
+          <h2 data-i18n="prS5Title">5. أمان المحتوى والبلاغات (UGC)</h2>
+          <p data-i18n="prS5Body">
+            توفّر غرف الدفعة أدوات فورية للإبلاغ عن أي رسالة مسيئة وحظر أي مستخدم مباشرة من داخل المحادثة لحماية جميع الطلاب.
+          </p>
+        </article>
+
+        <article id="delete-account" class="pr-card pr-card-danger">
+          <h2 data-i18n="prS6Title">6. حذف الحساب والبيانات السحابية نهائياً</h2>
+          <p data-i18n="prS6Body">
+            يمكنك حذف حسابك السحابي وجميع البيانات المرتبطة به (الملف الشخصي، رسائل الغرف، العضويات، نقاط الدوري، النكش، والروابط المرفوعة) نهائياً وفورياً دون التأثير على بياناتك الدراسية الأوفلاين على الجهاز:
+          </p>
+          <ol class="pr-steps">
+            <li data-i18n="prDelStep1">من داخل التطبيق: افتح «غرف الدفعة» ← اضغط على «إدارة الحساب» (أو من «الإعدادات») ← اختر «حذف الحساب نهائياً» وأكّد الحذف ليتم المسح فوراً.</li>
+            <li data-i18n="prDelStep2">أو عبر الدعم المباشر: تواصل مع دعم CampusMate على واتساب (01062037805) مع البريد الإلكتروني المسجّل في الحساب وسيتم تنفيذ الحذف النهائي خلال 48 ساعة.</li>
+          </ol>
+          <div class="pr-actions">
+            <a href="index.html" class="btn btn-primary" data-i18n="lgBackHome">الرجوع للموقع الرئيسي</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand footer-brand">
+        <img src="assets/app-icon.png" alt="CampusMate" width="26" height="26" loading="lazy" decoding="async" />
+        <span data-i18n="footerCopy">© 2026 CampusMate</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="lgNavHome">الرئيسية</a>
+        <a href="leagues.html" data-i18n="navLeagues">دوري الشلة</a>
+        <a href="#delete-account" data-i18n="prNavDelete">حذف الحساب</a>
+      </div>
+      <div class="footer-credit">
+        <span data-i18n="footerCredit">تطوير</span>
+        <strong data-i18n="footerFounder">محمد العقيلي · Founder &amp; CEO</strong>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/config.js" defer></script>
+  <script src="scripts/i18n.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
