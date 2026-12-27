@@ -230,34 +230,183 @@ button {
   gap: 6px;
 }
 
-/* Minimal Phone Mockup */
+/* Realistic Flagship Android Phone Mockup */
 .phone-wrap {
+  position: relative;
   display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.device-glow {
+  position: absolute;
+  width: 280px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, rgba(95, 69, 184, 0.08) 45%, transparent 72%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.device-chassis {
+  position: relative;
+  z-index: 1;
+  width: 318px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 48px;
+  background: linear-gradient(145deg, #4b4e5c 0%, #23252f 32%, #13141a 70%, #3a3d4a 100%);
+  box-shadow:
+    0 34px 70px -18px rgba(15, 23, 42, 0.42),
+    0 14px 28px -12px rgba(95, 69, 184, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.device-chassis:hover {
+  transform: translateY(-4px);
+}
+
+/* Physical Hardware Side Buttons */
+.device-btn {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #525566 0%, #252731 55%, #444756 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.device-btn-power {
+  right: -3px;
+  top: 148px;
+  height: 52px;
+  border-radius: 0 3px 3px 0;
+}
+
+.device-btn-vol-up {
+  left: -3px;
+  top: 120px;
+  height: 44px;
+  border-radius: 3px 0 0 3px;
+}
+
+.device-btn-vol-down {
+  left: -3px;
+  top: 174px;
+  height: 44px;
+  border-radius: 3px 0 0 3px;
+}
+
+.device-bezel {
+  background: #0a0b0f;
+  border-radius: 45px;
+  padding: 9px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.device-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 590px;
+  background: var(--bg);
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Status Bar + Punch-Hole Front Camera */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 20px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  position: relative;
+}
+
+.status-time {
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.camera-punch {
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #08090d;
+  box-shadow:
+    inset 0 0 0 1.5px #1b1d26,
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
   justify-content: center;
 }
 
-.phone-frame {
-  width: 310px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 36px;
-  padding: 16px;
-  box-shadow: var(--shadow-phone);
+.camera-lens {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5b6ee1 0%, #1d2240 55%, #06070a 100%);
 }
 
-.phone-notch {
-  width: 84px;
-  height: 5px;
-  border-radius: 99px;
-  background: var(--border-strong);
-  margin: 0 auto 14px;
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-primary);
+}
+
+.status-battery {
+  position: relative;
+  width: 19px;
+  height: 9px;
+  border: 1.4px solid currentColor;
+  border-radius: 3px;
+  padding: 1.5px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.status-battery::after {
+  content: '';
+  position: absolute;
+  right: -3.2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.8px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: currentColor;
+}
+
+.status-battery-fill {
+  display: block;
+  width: 82%;
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.screen-body {
+  flex: 1;
+  padding: 6px 14px 10px;
 }
 
 .phone-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
 }
 
 .phone-user {
@@ -265,17 +414,17 @@ button {
   align-items: center;
   gap: 8px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .phone-user img {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 8px;
 }
 
 .phone-badge {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 99px;
@@ -286,24 +435,24 @@ button {
 .phone-next-card {
   background: var(--primary-soft);
   border-radius: 18px;
-  padding: 12px 14px;
+  padding: 12px 13px;
   margin-bottom: 10px;
 }
 
 .phone-next-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--primary);
 }
 
 .phone-next-title {
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 700;
   margin-top: 2px;
 }
 
 .phone-next-sub {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 
@@ -315,21 +464,21 @@ button {
 }
 
 .phone-kpi {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 8px;
+  padding: 8px 6px;
   text-align: center;
 }
 
 .phone-kpi strong {
   display: block;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.2;
 }
 
 .phone-kpi span {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   color: var(--text-muted);
 }
 
@@ -343,7 +492,13 @@ button {
 .phone-ai-card {
   border-radius: 16px;
   padding: 10px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+}
+
+.phone-ai-icon {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  opacity: 0.9;
 }
 
 .phone-ai-card.solid {
@@ -352,38 +507,78 @@ button {
 }
 
 .phone-ai-card.outline {
-  background: var(--bg);
+  background: var(--surface);
   border: 1.5px solid var(--primary);
   color: var(--text-primary);
 }
 
 .phone-ai-card strong {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   margin-bottom: 2px;
 }
 
 .phone-ai-card span {
   opacity: 0.85;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   line-height: 1.3;
   display: block;
 }
 
 .phone-chat-preview {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 10px 12px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 
 .phone-chat-preview strong {
   color: var(--primary);
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   margin-bottom: 2px;
+}
+
+/* Floating App Tab Bar & Android Gesture Indicator */
+.screen-footer {
+  padding: 6px 14px 10px;
+}
+
+.phone-tabbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 6px 8px;
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.12);
+}
+
+.phone-tab {
+  width: 38px;
+  height: 30px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.phone-tab.active {
+  background: var(--primary-solid, var(--primary));
+  color: #FFFFFF;
+}
+
+.gesture-bar {
+  width: 96px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  margin: 10px auto 0;
+  opacity: 0.8;
 }
 
 /* Sections */
