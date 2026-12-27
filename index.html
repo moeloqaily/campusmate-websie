@@ -24,6 +24,7 @@
         <a href="#features" data-i18n="navFeatures">المميزات</a>
         <a href="#momate" data-i18n="navMoMate">MoMate AI</a>
         <a href="#pricing" data-i18n="navPricing">الباقات</a>
+        <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
       </nav>
 
       <div class="nav-actions">
@@ -100,8 +101,8 @@
                   </div>
                 </div>
 
-                <!-- CampusMate App Content -->
-                <div class="screen-body">
+                <!-- Screen 1: Home -->
+                <div class="screen-body phone-screen-panel active" data-phone-screen="home">
                   <div class="phone-header">
                     <div class="phone-user">
                       <img src="assets/app-icon.png" alt="" />
@@ -150,6 +151,43 @@
                   </div>
                 </div>
 
+                <!-- Screen 2: AI Study Studio -->
+                <div class="screen-body phone-screen-panel" data-phone-screen="studio">
+                  <div class="phone-header">
+                    <span class="phone-screen-title" data-i18n="mockStudioTitle">AI Study Studio</span>
+                    <span class="phone-badge" data-i18n="mockStudioBadge">محفوظ أوفلاين</span>
+                  </div>
+
+                  <div class="phone-studio-card">
+                    <strong class="phone-studio-title" data-i18n="mockStudioHeader">ملخص: نظم التشغيل — شابتر 3</strong>
+                    <div class="phone-studio-sec" data-i18n="mockStudioSec1Title">1. جدولة المعالج (CPU Scheduling)</div>
+                    <p class="phone-studio-p" data-i18n="mockStudioSec1Body">• Round Robin بتدي كل عملية وقت ثابت (Time Quantum) عشان مفيش عملية تتأخر.</p>
+                  </div>
+
+                  <div class="phone-quiz-card">
+                    <div class="phone-quiz-q" data-i18n="mockStudioQuizQ">سؤال MCQ: أي خوارزمية تمنع Starvation؟</div>
+                    <div class="phone-quiz-opt" data-i18n="mockStudioOpt1">Shortest Job First</div>
+                    <div class="phone-quiz-opt correct" data-i18n="mockStudioOpt2">Round Robin ✓</div>
+                  </div>
+
+                  <div class="phone-studio-ask" data-i18n="mockStudioAskBtn">اسأل MoMate عن المحاضرة</div>
+                </div>
+
+                <!-- Screen 3: MoMate Chat -->
+                <div class="screen-body phone-screen-panel" data-phone-screen="mate">
+                  <div class="phone-header">
+                    <span class="phone-screen-title" data-i18n="mockMateHeader">MoMate · رفيقك الذكي</span>
+                    <span class="phone-badge" data-i18n="mockMateQuota">15 / يوم مجاناً</span>
+                  </div>
+
+                  <div class="phone-mini-chat">
+                    <div class="mini-bubble user" data-i18n="mockMateU1">مش فاهم الفرق بين Deadlock و Starvation 😅</div>
+                    <div class="mini-bubble bot" data-i18n="mockMateB1">ببساطة يا بطل: Deadlock يعني عربيتين واقفين قصاد بعض في شارع ضيق ومحدش راضي يرجع. Starvation يعني عربية واقفة مستنية دورها والكل بيعدّي قبلها!</div>
+                    <div class="mini-bubble user" data-i18n="mockMateU2">تمام فهمتها! طب اديني سؤال امتحان عليها</div>
+                    <div class="mini-bubble bot" data-i18n="mockMateB2">عاش! سؤال سريع: إيه الـ 4 شروط الأساسية لحدوث Deadlock؟ (Coffman Conditions)</div>
+                  </div>
+                </div>
+
                 <!-- Floating App Tab Bar + Android Gesture Bar -->
                 <div class="screen-footer">
                   <div class="phone-tabbar">
@@ -185,6 +223,33 @@
               </div>
             </div>
           </div>
+          <div class="phone-switcher" role="tablist" aria-label="App preview screens">
+            <button type="button" class="phone-switch-btn active" data-phone-tab="home" data-i18n="phoneTabHome">الرئيسية</button>
+            <button type="button" class="phone-switch-btn" data-phone-tab="studio" data-i18n="phoneTabStudio">AI Studio</button>
+            <button type="button" class="phone-switch-btn" data-phone-tab="mate" data-i18n="phoneTabMate">MoMate</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real App Highlights Strip -->
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <strong data-i18n="stat1Val">0 إعلانات</strong>
+          <span data-i18n="stat1Label">تجربة هادئة بدون أي تشتيت</span>
+        </div>
+        <div class="stat-item">
+          <strong data-i18n="stat2Val">أوفلاين أولاً</strong>
+          <span data-i18n="stat2Label">جدولك وغيابك وملخصاتك دايماً معاك</span>
+        </div>
+        <div class="stat-item">
+          <strong data-i18n="stat3Val">AI مجاني</strong>
+          <span data-i18n="stat3Label">3 محاضرات أسبوعياً + 15 رسالة MoMate يومياً</span>
+        </div>
+        <div class="stat-item">
+          <strong data-i18n="stat4Val">تحديث تلقائي</strong>
+          <span data-i18n="stat4Label">تحديثات OTA جوه التطبيق بدون إعادة تحميل APK</span>
         </div>
       </div>
     </section>
@@ -292,6 +357,46 @@
             <p class="plan-desc" data-i18n="proDesc">لأوقات الميدتيرم والفاينال والمذاكرة المكثفة.</p>
             <ul class="plan-list" id="proPlanList"></ul>
             <a href="#download" data-apk-download class="btn btn-primary" data-i18n="planCta">حمّل التطبيق وابدأ الآن</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="faqEyebrow">أسئلة سريعة</span>
+          <h2 data-i18n="faqTitle">كل اللي محتاج تعرفه قبل ما تحمّل.</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" data-faq-btn>
+              <span data-i18n="faq1Q">هل التطبيق شغال من غير إنترنت أو حساب؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="faq1A"></p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" data-faq-btn>
+              <span data-i18n="faq2Q">هل التطبيق مجاني فعلاً ومفيهوش إعلانات؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="faq2A"></p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" data-faq-btn>
+              <span data-i18n="faq3Q">إزاي بتوصلني التحديثات الجديدة؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="faq3A"></p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" data-faq-btn>
+              <span data-i18n="faq4Q">إزاي أشترك في CampusMate Pro؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="faq4A"></p></div>
           </div>
         </div>
       </div>

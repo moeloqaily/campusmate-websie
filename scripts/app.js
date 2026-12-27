@@ -7,6 +7,7 @@
     localStorage.getItem(STORAGE_THEME) ||
     (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   let activeDemo = "exam";
+  let activePhoneScreen = "home";
 
   function applyTheme(theme) {
     currentTheme = theme;
@@ -33,6 +34,18 @@
 
     document.querySelectorAll("[data-demo]").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-demo") === activeDemo);
+    });
+  }
+
+  function renderPhoneScreen(screenName) {
+    activePhoneScreen = screenName || "home";
+    document.querySelectorAll("[data-phone-screen]").forEach((panel) => {
+      const match = panel.getAttribute("data-phone-screen") === activePhoneScreen;
+      panel.classList.toggle("active", match);
+    });
+    document.querySelectorAll("[data-phone-tab]").forEach((btn) => {
+      const match = btn.getAttribute("data-phone-tab") === activePhoneScreen;
+      btn.classList.toggle("active", match);
     });
   }
 
@@ -83,6 +96,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     applyTheme(currentTheme);
     applyLang(currentLang);
+    renderPhoneScreen(activePhoneScreen);
     wireDownloadLinks();
 
     const themeBtn = document.getElementById("themeToggle");
@@ -99,6 +113,22 @@
       btn.addEventListener("click", () => {
         activeDemo = btn.getAttribute("data-demo") || "exam";
         renderDemo();
+      });
+    });
+
+    document.querySelectorAll("[data-phone-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        renderPhoneScreen(btn.getAttribute("data-phone-tab") || "home");
+      });
+    });
+
+    document.querySelectorAll("[data-faq-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        if (!item) return;
+        const wasOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item.open").forEach((el) => el.classList.remove("open"));
+        if (!wasOpen) item.classList.add("open");
       });
     });
   });

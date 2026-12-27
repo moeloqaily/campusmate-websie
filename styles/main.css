@@ -264,8 +264,10 @@ button {
 .phone-wrap {
   position: relative;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 16px;
   padding: 12px 0;
 }
 
@@ -911,13 +913,235 @@ button {
   color: var(--text-primary);
 }
 
+/* Interactive Phone Screen Switcher & Inner Screens */
+.phone-screen-panel {
+  display: none;
+}
+
+.phone-screen-panel.active {
+  display: block;
+}
+
+.phone-screen-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.phone-switcher {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.phone-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.phone-switch-btn.active {
+  background: var(--primary-solid, var(--primary));
+  color: #FFFFFF;
+}
+
+.phone-studio-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.phone-studio-title {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.phone-studio-sec {
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.phone-studio-p {
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.phone-quiz-card {
+  background: var(--primary-soft);
+  border-radius: 16px;
+  padding: 11px;
+  margin-bottom: 10px;
+}
+
+.phone-quiz-q {
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.phone-quiz-opt {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  margin-bottom: 5px;
+  color: var(--text-secondary);
+}
+
+.phone-quiz-opt.correct {
+  background: var(--mint-soft);
+  border-color: transparent;
+  color: var(--mint-text);
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.phone-studio-ask {
+  text-align: center;
+  background: var(--primary-solid, var(--primary));
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 14px;
+}
+
+.phone-mini-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mini-bubble {
+  padding: 8px 10px;
+  border-radius: 14px;
+  font-size: 0.73rem;
+  line-height: 1.4;
+  max-width: 90%;
+}
+
+.mini-bubble.user {
+  align-self: flex-start;
+  background: var(--primary-solid, var(--primary));
+  color: #FFFFFF;
+}
+
+.mini-bubble.bot {
+  align-self: flex-end;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+/* Real App Highlights Strip */
+.stats-strip {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  background: var(--surface);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-item strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.stat-item span {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 780px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.faq-q {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.faq-icon {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--primary);
+  transition: transform 0.2s ease;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-a {
+  display: none;
+  padding: 0 22px 18px;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.faq-item.open .faq-a {
+  display: block;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-grid,
   .momate-box,
   .features-grid,
   .steps-grid,
-  .pricing-grid {
+  .pricing-grid,
+  .stats-grid {
     grid-template-columns: 1fr;
   }
 
