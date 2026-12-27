@@ -1,0 +1,10 @@
+{
+  "name": "campusmate-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official landing page and Android APK download portal for CampusMate.",
+  "scripts": {
+    "dev": "npx --yes serve . -l 5173",
+    "preview": "npx --yes serve . -l 4173"
+  }
+}

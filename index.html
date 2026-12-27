@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusMate — حياتك الجامعية، منظمة بذكاء</title>
+  <meta
+    name="description"
+    content="CampusMate — تطبيق أندرويد مجاني أوفلاين لطلبة الجامعات: الجدول، الغياب، الـ GPA، AI Study Studio لتلخيص المحاضرات، وMoMate رفيقك الذكي."
+  />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/app-icon.png" alt="CampusMate" />
+        <span>CampusMate</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#momate" data-i18n="navMoMate">MoMate AI</a>
+        <a href="#pricing" data-i18n="navPricing">الباقات</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="icon-btn" type="button" aria-label="Switch Language">EN</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Theme">🌙</button>
+        <a href="#download" data-apk-download class="btn btn-primary btn-sm" data-i18n="navDownload">تحميل للأندرويد</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span data-i18n="heroBadge">الإصدار 1.0 · أندرويد مجاناً · أوفلاين 100%</span>
+          </div>
+          <h1 data-i18n="heroTitle">حياتك الجامعية، منظمة بذكاء.</h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            جدولك، غيابك، معدلك التراكمي، تلخيص محاضراتك بالذكاء الاصطناعي، ورفيقك الذكي MoMate — كلهم في تطبيق واحد سريع بدون إعلانات.
+          </p>
+          <div class="hero-cta">
+            <a href="#download" data-apk-download class="btn btn-primary" data-i18n="heroDownload">تحميل التطبيق (APK)</a>
+            <a href="#features" class="btn btn-ghost" data-i18n="heroExplore">استكشف المميزات</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ <em style="font-style:normal" data-i18n="metaOffline">يعمل أوفلاين</em></span>
+            <span>✓ <em style="font-style:normal" data-i18n="metaAndroid">أندرويد 8.0+</em></span>
+            <span>✓ <em style="font-style:normal" data-i18n="metaFree">مجاني بدون إعلانات</em></span>
+          </div>
+        </div>
+
+        <!-- Minimal App Preview -->
+        <div class="phone-wrap" aria-hidden="true">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-header">
+              <div class="phone-user">
+                <img src="assets/app-icon.png" alt="" />
+                <span>CampusMate</span>
+              </div>
+              <span class="phone-badge">Offline</span>
+            </div>
+
+            <div class="phone-next-card">
+              <div class="phone-next-label" data-i18n="mockNextLabel">المحاضرة القادمة · بعد 25 د</div>
+              <div class="phone-next-title" data-i18n="mockNextTitle">هياكل البيانات والخوارزميات</div>
+              <div class="phone-next-sub" data-i18n="mockNextSub">10:00 – 11:30 · مدرج 3</div>
+            </div>
+
+            <div class="phone-kpis">
+              <div class="phone-kpi">
+                <strong>3.82</strong>
+                <span data-i18n="mockGpaLabel">المعدل GPA</span>
+              </div>
+              <div class="phone-kpi">
+                <strong>3/4</strong>
+                <span data-i18n="mockTasksLabel">مهام اليوم</span>
+              </div>
+              <div class="phone-kpi">
+                <strong>50</strong>
+                <span data-i18n="mockFocusLabel">دقيقة تركيز</span>
+              </div>
+            </div>
+
+            <div class="phone-ai-duo">
+              <div class="phone-ai-card solid">
+                <strong data-i18n="mockStudioTitle">AI Study Studio</strong>
+                <span data-i18n="mockStudioSub">لخّص PDF واعمل كويز MCQ</span>
+              </div>
+              <div class="phone-ai-card outline">
+                <strong data-i18n="mockMateTitle">تحدث مع MoMate</strong>
+                <span data-i18n="mockMateSub">اسأل أو ابعت صورة مسألة</span>
+              </div>
+            </div>
+
+            <div class="phone-chat-preview">
+              <strong data-i18n="mockChatBot">MoMate · رفيقك الذكي</strong>
+              <span data-i18n="mockChatLine">زنقة الكلاب دي أنا عارفها 😅 هات اللي واقف قدامك وتعالى نلم الليلة!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="featuresEyebrow">كل اللي محتاجه الطالب</span>
+          <h2 data-i18n="featuresTitle">أدوات عملية، تصميم هادئ بدون تشتيت.</h2>
+          <p data-i18n="featuresSub">مصمم خصيصاً لطلبة الجامعات عشان تركز في مذاكرتك بدل ما تتوه بين 5 تطبيقات.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3 data-i18n="f1Title">AI Study Studio</h3>
+            <p data-i18n="f1Desc">ارفع أي PDF أو صورة محاضرة وحوّلها لملخص مقسّم لأجزاء، بطاقات مراجعة، واختبار MCQ بعدد الأسئلة ولغة الملف اللي تختارها.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">◈</div>
+            <h3 data-i18n="f2Title">تحدث مع MoMate</h3>
+            <p data-i18n="f2Desc">رفيقك الذكي جوا CampusMate بروح مصرية خفيفة الدم — يشرحلك الصعب ببساطة، يحل صور الأسئلة، ويجاوبك من سياق محاضرتك.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">◷</div>
+            <h3 data-i18n="f3Title">الجدول والغياب والـ GPA</h3>
+            <p data-i18n="f3Desc">جدولك الأسبوعي وتنبيهات المحاضرات، متابعة نسبة الغياب قبل الحرمان، وحاسبة GPA دقيقة بتشتغل بالكامل أوفلاين.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">◎</div>
+            <h3 data-i18n="f4Title">مؤقت التركيز وساحة المذاكرة</h3>
+            <p data-i18n="f4Desc">جلسات بومودورو مع إبقاء الشاشة مضاءة، سلسلة مذاكرة يومية (Streak)، وترتيب أسبوعي لايف يحمسك مع دفعتك.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">▤</div>
+            <h3 data-i18n="f5Title">غرف الدفعة ومكتبة المحاضرات</h3>
+            <p data-i18n="f5Desc">جروبات منظمة للدفعة برسائل صوتية وبطاقات امتحانات، ومكتبة مرتبة تجمع روابط Drive وTelegram في مكان واحد.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⛨</div>
+            <h3 data-i18n="f6Title">خصوصية ونسخ احتياطي كامل</h3>
+            <p data-i18n="f6Desc">بياناتك وجداولك وملخصات الـ AI محفوظة على جهازك، مع تصدير واستعادة نسخة احتياطية بضغطة واحدة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MoMate Showcase -->
+    <section id="momate" class="section">
+      <div class="container">
+        <div class="momate-box">
+          <div>
+            <span class="section-eyebrow" data-i18n="momateEyebrow">تعرّف على MoMate</span>
+            <h2 style="font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.2; margin-bottom: 12px;" data-i18n="momateTitle">
+              ذكاء اصطناعي بيتكلم بلغتك ويفهم زنقة الامتحانات.
+            </h2>
+            <p style="color: var(--text-secondary);" data-i18n="momateSub">
+              مش روبوت ممل — MoMate بيديك الخلاصة بسرعة، يهزّر معاك لما تتزنق، ويحللك المسائل خطوة بخطوة.
+            </p>
+            <div class="momate-tabs">
+              <button type="button" class="momate-tab active" data-demo="exam" data-i18n="tabExam">زنقة امتحان</button>
+              <button type="button" class="momate-tab" data-demo="concept" data-i18n="tabConcept">شرح مفهوم</button>
+              <button type="button" class="momate-tab" data-demo="photo" data-i18n="tabPhoto">صورة مسألة</button>
+            </div>
+          </div>
+
+          <div class="chat-demo">
+            <div class="chat-bubble user" id="demoUserMsg"></div>
+            <div class="chat-bubble bot">
+              <span class="chat-bot-tag">MoMate</span>
+              <span id="demoBotMsg" style="white-space: pre-line;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="pricingEyebrow">الباقات</span>
+          <h2 data-i18n="pricingTitle">ابدأ مجاناً، ورقّي بس لما تحتاج.</h2>
+          <p data-i18n="pricingSub">كل أدوات التنظيم والجدول والغياب والـ GPA مجانية للأبد بدون إعلانات.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <span class="plan-name" data-i18n="freeName">المجاني</span>
+            <div class="plan-price" data-i18n="freePrice">0 ج</div>
+            <p class="plan-desc" data-i18n="freeDesc">كل ما تحتاجه لتنظيم ترمك بالكامل مجاناً.</p>
+            <ul class="plan-list" id="freePlanList"></ul>
+            <a href="#download" data-apk-download class="btn btn-ghost" data-i18n="planCta">حمّل التطبيق وابدأ الآن</a>
+          </div>
+
+          <div class="plan-card featured">
+            <span class="plan-name" style="color: var(--primary);" data-i18n="proName">CampusMate Pro</span>
+            <div class="plan-price" data-i18n="proPrice">49 ج / شهر</div>
+            <p class="plan-desc" data-i18n="proDesc">لأوقات الميدتيرم والفاينال والمذاكرة المكثفة.</p>
+            <ul class="plan-list" id="proPlanList"></ul>
+            <a href="#download" data-apk-download class="btn btn-primary" data-i18n="planCta">حمّل التطبيق وابدأ الآن</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Steps -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="installEyebrow">التثبيت في ثوانٍ</span>
+          <h2 data-i18n="installTitle">3 خطوات وتبدأ مذاكرة.</h2>
+          <p data-i18n="installSub">ملف APK مباشر وآمن للأندرويد بدون تعقيد.</p>
+        </div>
+
+        <div class="steps-grid" style="margin-bottom: 48px;">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3 data-i18n="s1Title">حمّل ملف الـ APK</h3>
+            <p data-i18n="s1Desc">اضغط على زر التحميل لتنزيل أحدث إصدار مباشرة على موبايلك.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3 data-i18n="s2Title">اسمح بالتثبيت</h3>
+            <p data-i18n="s2Desc">افتح الملف واضغط تثبيت (اسمح بالتثبيت من المتصفح لو طُلب منك مرة واحدة).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3 data-i18n="s3Title">نظّم ترمك فوراً</h3>
+            <p data-i18n="s3Desc">ضيف موادك أو ارفع أول محاضرة في AI Study Studio وتكلم مع MoMate.</p>
+          </div>
+        </div>
+
+        <div class="cta-band">
+          <h2 data-i18n="ctaTitle">جاهز تلم الترم ده صح؟</h2>
+          <p data-i18n="ctaSub">نزّل CampusMate دلوقتي مجاناً على أندرويد وخلّي MoMate معاك في كل مادة.</p>
+          <a href="#download" data-apk-download class="btn btn-primary" data-i18n="ctaBtn">تحميل CampusMate للأندرويد</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand" style="font-size: 1rem;">
+        <img src="assets/app-icon.png" alt="CampusMate" style="width: 26px; height: 26px; border-radius: 7px;" />
+        <span data-i18n="footerCopy">© 2026 CampusMate</span>
+      </div>
+      <div class="footer-credit">
+        <span data-i18n="footerCredit">تطوير</span>
+        <strong data-i18n="footerFounder">محمد العقيلي · Founder &amp; CEO</strong>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/config.js"></script>
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

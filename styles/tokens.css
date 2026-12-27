@@ -1,0 +1,80 @@
+@font-face {
+  font-family: 'Beiruti';
+  src: url('../assets/fonts/Beiruti_400Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Beiruti';
+  src: url('../assets/fonts/Beiruti_500Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Beiruti';
+  src: url('../assets/fonts/Beiruti_600SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Beiruti';
+  src: url('../assets/fonts/Beiruti_700Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #FAFAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F3F2F8;
+  --primary: #5F45B8;
+  --primary-hover: #4E35A3;
+  --primary-soft: #EFEAFD;
+  --accent-lavender: #AE87F2;
+  --mint-soft: #E6F4EE;
+  --mint-text: #1E7A5A;
+
+  --text-primary: #18181D;
+  --text-secondary: #5B5B69;
+  --text-muted: #8A8A98;
+  --border: #E8E7F0;
+  --border-strong: #D6D4E5;
+
+  --shadow-sm: 0 1px 2px rgba(24, 24, 29, 0.04);
+  --shadow-md: 0 12px 32px rgba(24, 24, 29, 0.06);
+  --shadow-phone: 0 24px 64px rgba(95, 69, 184, 0.14), 0 4px 16px rgba(24, 24, 29, 0.06);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --font-sans: 'Beiruti', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --max-w: 1080px;
+}
+
+[data-theme="dark"] {
+  --bg: #0E0E12;
+  --surface: #16161D;
+  --surface-subtle: #1E1E28;
+  --primary: #A894F2;
+  --primary-hover: #BBA9F7;
+  --primary-soft: rgba(168, 148, 242, 0.14);
+  --primary-solid: #6D52CC;
+  --mint-soft: rgba(76, 195, 154, 0.12);
+  --mint-text: #4CC39A;
+
+  --text-primary: #F4F4F8;
+  --text-secondary: #A6A6B5;
+  --text-muted: #767686;
+  --border: #262632;
+  --border-strong: #353546;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --shadow-phone: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
