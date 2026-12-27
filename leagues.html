@@ -3,12 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5F45B8" />
   <title>دوري الشلة — CampusMate (تحت التنفيذ)</title>
   <meta
     name="description"
     content="تعرّف على نظام دوري الشلة القادم في CampusMate: منافسة مذاكرة أسبوعية مع صحابك، نقاط XP حقيقية، ساعة مضاعفة 2x، ونظام النكش."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="دوري الشلة — CampusMate (تحت التنفيذ)" />
+  <meta property="og:description" content="منافسة مذاكرة أسبوعية مع صحابك: نقاط XP حقيقية، ساعة مضاعفة 2x، رهان الأسبوع، ونظام النكش." />
+  <meta property="og:image" content="assets/app-icon.png" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('campusmate_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('campusmate_lang')||'ar';document.documentElement.lang=l==='en'?'en':'ar';document.documentElement.dir=l==='en'?'ltr':'rtl';}catch(e){}})();
+  </script>
   <link rel="stylesheet" href="styles/tokens.css" />
   <link rel="stylesheet" href="styles/main.css" />
   <link rel="stylesheet" href="styles/leagues.css" />
@@ -31,9 +39,19 @@
       <div class="nav-actions">
         <button id="langToggle" class="icon-btn" type="button" aria-label="Switch Language">EN</button>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Theme">🌙</button>
-        <a href="index.html#download" data-apk-download class="btn btn-primary btn-sm" data-i18n="navDownload">تحميل للأندرويد</a>
+        <a href="index.html#download" data-apk-download class="btn btn-primary btn-sm nav-dl-btn" data-i18n="navDownload">تحميل للأندرويد</a>
+        <button id="menuToggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
       </div>
     </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="index.html" data-i18n="lgNavHome">الرئيسية</a>
+        <a href="#preview" data-i18n="lgNavPreview">جرّب اللوحة</a>
+        <a href="#xp-rules" data-i18n="lgNavXp">نظام النقاط</a>
+        <a href="#power-nudge" data-i18n="lgNavMechanics">ساعة 2x والنكش</a>
+        <a href="index.html#download" data-apk-download class="btn btn-primary" data-i18n="navDownload">تحميل للأندرويد</a>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -349,6 +367,12 @@
       <div class="brand" style="font-size: 1rem;">
         <img src="assets/app-icon.png" alt="CampusMate" style="width: 26px; height: 26px; border-radius: 7px;" />
         <span data-i18n="footerCopy">© 2026 CampusMate</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="lgNavHome">الرئيسية</a>
+        <a href="#preview" data-i18n="lgNavPreview">جرّب اللوحة</a>
+        <a href="#xp-rules" data-i18n="lgNavXp">نظام النقاط</a>
+        <a href="#power-nudge" data-i18n="lgNavMechanics">ساعة 2x والنكش</a>
       </div>
       <div class="footer-credit">
         <span data-i18n="footerCredit">تطوير</span>

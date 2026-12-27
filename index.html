@@ -3,16 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5F45B8" />
   <title>CampusMate — حياتك الجامعية، منظمة بذكاء</title>
   <meta
     name="description"
-    content="CampusMate — تطبيق أندرويد مجاني أوفلاين لطلبة الجامعات: الجدول، الغياب، الـ GPA، AI Study Studio لتلخيص المحاضرات، وMoMate رفيقك الذكي."
+    content="CampusMate — تطبيق أندرويد مجاني أوفلاين أولاً لطلبة الجامعات: الجدول، الغياب، الـ GPA، وضع الامتحانات، AI Study Studio لتلخيص المحاضرات، وMoMate رفيقك الذكي."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CampusMate — حياتك الجامعية، منظمة بذكاء" />
+  <meta property="og:description" content="تطبيق أندرويد مجاني بدون إعلانات لطلبة الجامعات: جدولك، غيابك، الـ GPA، تلخيص المحاضرات بالذكاء الاصطناعي، ورفيقك الذكي MoMate." />
+  <meta property="og:image" content="assets/app-icon.png" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('campusmate_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('campusmate_lang')||'ar';document.documentElement.lang=l==='en'?'en':'ar';document.documentElement.dir=l==='en'?'ltr':'rtl';}catch(e){}})();
+  </script>
   <link rel="stylesheet" href="styles/tokens.css" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
-<body>
+<body data-page="home">
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
@@ -35,9 +43,24 @@
       <div class="nav-actions">
         <button id="langToggle" class="icon-btn" type="button" aria-label="Switch Language">EN</button>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Theme">🌙</button>
-        <a href="#download" data-apk-download class="btn btn-primary btn-sm" data-i18n="navDownload">تحميل للأندرويد</a>
+        <a href="#download" data-apk-download class="btn btn-primary btn-sm nav-dl-btn" data-i18n="navDownload">تحميل للأندرويد</a>
+        <button id="menuToggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
       </div>
     </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#momate" data-i18n="navMoMate">MoMate AI</a>
+        <a href="#pricing" data-i18n="navPricing">الباقات</a>
+        <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
+        <a href="leagues.html" class="nav-league-pill">
+          <span>🏆</span>
+          <span data-i18n="navLeagues">دوري الشلة</span>
+          <span class="soon-chip" data-i18n="soonChip">قريباً</span>
+        </a>
+        <a href="#download" data-apk-download class="btn btn-primary" data-i18n="navDownload">تحميل للأندرويد</a>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -51,7 +74,7 @@
               <span class="hero-app-name">CampusMate</span>
               <div class="pill">
                 <span class="pill-dot"></span>
-                <span data-i18n="heroBadge">الإصدار 1.0 · أندرويد مجاناً · أوفلاين 100%</span>
+                <span data-i18n="heroBadge">الإصدار 1.0 · أندرويد مجاناً · أوفلاين أولاً</span>
               </div>
             </div>
           </div>
@@ -76,9 +99,9 @@
         </div>
 
         <!-- Realistic Flagship Android Phone Mockup -->
-        <div class="phone-wrap" aria-hidden="true">
-          <div class="device-glow"></div>
-          <div class="device-chassis">
+        <div class="phone-wrap">
+          <div class="device-glow" aria-hidden="true"></div>
+          <div class="device-chassis" aria-hidden="true">
             <!-- Hardware Side Buttons -->
             <span class="device-btn device-btn-vol-up"></span>
             <span class="device-btn device-btn-vol-down"></span>
@@ -234,9 +257,9 @@
             </div>
           </div>
           <div class="phone-switcher" role="tablist" aria-label="App preview screens">
-            <button type="button" class="phone-switch-btn active" data-phone-tab="home" data-i18n="phoneTabHome">الرئيسية</button>
-            <button type="button" class="phone-switch-btn" data-phone-tab="studio" data-i18n="phoneTabStudio">AI Studio</button>
-            <button type="button" class="phone-switch-btn" data-phone-tab="mate" data-i18n="phoneTabMate">MoMate</button>
+            <button type="button" role="tab" aria-selected="true" class="phone-switch-btn active" data-phone-tab="home" data-i18n="phoneTabHome">الرئيسية</button>
+            <button type="button" role="tab" aria-selected="false" class="phone-switch-btn" data-phone-tab="studio" data-i18n="phoneTabStudio">AI Studio</button>
+            <button type="button" role="tab" aria-selected="false" class="phone-switch-btn" data-phone-tab="mate" data-i18n="phoneTabMate">MoMate</button>
           </div>
         </div>
       </div>
@@ -362,7 +385,10 @@
           </div>
 
           <div class="plan-card featured">
-            <span class="plan-name" style="color: var(--primary);" data-i18n="proName">CampusMate Pro</span>
+            <div class="plan-head-row">
+              <span class="plan-name" style="color: var(--primary);" data-i18n="proName">CampusMate Pro</span>
+              <span class="plan-badge" data-i18n="proBadge">لوقت الامتحانات</span>
+            </div>
             <div class="plan-price" data-i18n="proPrice">49 ج / شهر</div>
             <p class="plan-desc" data-i18n="proDesc">لأوقات الميدتيرم والفاينال والمذاكرة المكثفة.</p>
             <ul class="plan-list" id="proPlanList"></ul>
@@ -381,30 +407,30 @@
         </div>
         <div class="faq-list">
           <div class="faq-item open">
-            <button type="button" class="faq-q" data-faq-btn>
+            <button type="button" class="faq-q" data-faq-btn aria-expanded="true">
               <span data-i18n="faq1Q">هل التطبيق شغال من غير إنترنت أو حساب؟</span>
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a"><p data-i18n="faq1A"></p></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q" data-faq-btn>
+            <button type="button" class="faq-q" data-faq-btn aria-expanded="false">
               <span data-i18n="faq2Q">هل التطبيق مجاني فعلاً ومفيهوش إعلانات؟</span>
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a"><p data-i18n="faq2A"></p></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q" data-faq-btn>
+            <button type="button" class="faq-q" data-faq-btn aria-expanded="false">
               <span data-i18n="faq3Q">إزاي بتوصلني التحديثات الجديدة؟</span>
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a"><p data-i18n="faq3A"></p></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q" data-faq-btn>
+            <button type="button" class="faq-q" data-faq-btn aria-expanded="false">
               <span data-i18n="faq4Q">إزاي أشترك في CampusMate Pro؟</span>
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a"><p data-i18n="faq4A"></p></div>
           </div>
@@ -454,6 +480,12 @@
       <div class="brand" style="font-size: 1rem;">
         <img src="assets/app-icon.png" alt="CampusMate" style="width: 26px; height: 26px; border-radius: 7px;" />
         <span data-i18n="footerCopy">© 2026 CampusMate</span>
+      </div>
+      <div class="footer-links">
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#pricing" data-i18n="navPricing">الباقات</a>
+        <a href="leagues.html" data-i18n="navLeagues">دوري الشلة</a>
+        <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
       </div>
       <div class="footer-credit">
         <span data-i18n="footerCredit">تطوير</span>

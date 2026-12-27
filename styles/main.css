@@ -42,6 +42,16 @@ button {
   color: inherit;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 .container {
   width: 100%;
   max-width: var(--max-w);
@@ -983,6 +993,12 @@ button {
 
 .phone-screen-panel.active {
   display: block;
+  animation: panelFadeIn 0.22s ease;
+}
+
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .phone-screen-title {
@@ -1197,6 +1213,70 @@ button {
   display: block;
 }
 
+/* Mobile Navigation Drawer */
+.mobile-menu-btn {
+  display: none;
+  font-size: 1.05rem;
+}
+
+.mobile-menu {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 16px 0 20px;
+}
+
+.mobile-menu[hidden] {
+  display: none;
+}
+
+.mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-menu-inner a:not(.btn):not(.nav-league-pill) {
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 6px 2px;
+  color: var(--text-primary);
+}
+
+.mobile-menu-inner .nav-league-pill {
+  align-self: flex-start;
+}
+
+/* Pricing Pro Badge & Footer Links */
+.plan-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plan-badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--text-primary);
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-grid,
@@ -1216,7 +1296,28 @@ button {
     display: none;
   }
 
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
   .momate-box {
     padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-dl-btn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

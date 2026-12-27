@@ -2,6 +2,8 @@ window.CAMPUSMATE_I18N = {
   ar: {
     dir: "rtl",
     lang: "ar",
+    homePageTitle: "CampusMate — حياتك الجامعية، منظمة بذكاء",
+    proBadge: "لوقت الامتحانات",
     navFeatures: "المميزات",
     navMoMate: "MoMate AI",
     navPricing: "الباقات",
@@ -266,6 +268,8 @@ window.CAMPUSMATE_I18N = {
   en: {
     dir: "ltr",
     lang: "en",
+    homePageTitle: "CampusMate — Your university life, effortlessly organized",
+    proBadge: "For Exam Season",
     navFeatures: "Features",
     navMoMate: "MoMate AI",
     navPricing: "Pricing",

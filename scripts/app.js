@@ -225,6 +225,7 @@
     document.querySelectorAll("[data-phone-tab]").forEach((btn) => {
       const match = btn.getAttribute("data-phone-tab") === activePhoneScreen;
       btn.classList.toggle("active", match);
+      btn.setAttribute("aria-selected", match ? "true" : "false");
     });
   }
 
@@ -235,8 +236,11 @@
     document.documentElement.dir = dict.dir;
     localStorage.setItem(STORAGE_LANG, currentLang);
 
-    if (document.body && document.body.getAttribute("data-page") === "leagues" && dict.lgPageTitle) {
+    const page = document.body ? document.body.getAttribute("data-page") : "home";
+    if (page === "leagues" && dict.lgPageTitle) {
       document.title = dict.lgPageTitle;
+    } else if (dict.homePageTitle) {
+      document.title = dict.homePageTitle;
     }
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -350,9 +354,39 @@
         const item = btn.closest(".faq-item");
         if (!item) return;
         const wasOpen = item.classList.contains("open");
-        document.querySelectorAll(".faq-item.open").forEach((el) => el.classList.remove("open"));
-        if (!wasOpen) item.classList.add("open");
+        document.querySelectorAll(".faq-item.open").forEach((el) => {
+          el.classList.remove("open");
+          const b = el.querySelector("[data-faq-btn]");
+          if (b) b.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
       });
     });
+
+    // Mobile Menu Drawer
+    const menuBtn = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (menuBtn && mobileMenu) {
+      const closeMenu = () => {
+        mobileMenu.hidden = true;
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      };
+      menuBtn.addEventListener("click", () => {
+        const willOpen = mobileMenu.hidden;
+        mobileMenu.hidden = !willOpen;
+        menuBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        menuBtn.textContent = willOpen ? "✕" : "☰";
+      });
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !mobileMenu.hidden) closeMenu();
+      });
+    }
   });
 })();
